@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  model-runner:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./inputs:/app/inputs
+      - ./models:/app/models
+      - ./output:/app/output
+      - ./logs:/app/logs
+      - ./scripts:/app/scripts
+      - ./modules:/app/modules
+      - ./config:/app/config
+    tty: true      # ให้เปิด interactive shell ได้
+    stdin_open: true
