@@ -5,108 +5,143 @@ import sys
 
 from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parent.parent))
-
 import torch.nn as nn
-
-class SimpleRNNModel(nn.Module):
-    def __init__(self, input_size, hidden_size, output_size):
-        super(SimpleRNNModel, self).__init__()
-        self.rnn = nn.RNN(input_size, hidden_size, batch_first=True)
-        self.fc = nn.Linear(hidden_size, output_size)
-
-    def forward(self, x):
-        out, _ = self.rnn(x.unsqueeze(1))
-        out = self.fc(out[:, -1, :])
-        return out
-
-class GRUModel(nn.Module):
-    def __init__(self, input_size, hidden_size, output_size):
-        super(GRUModel, self).__init__()
-        self.gru = nn.GRU(input_size, hidden_size, batch_first=True)
-        self.fc = nn.Linear(hidden_size, output_size)
-
-    def forward(self, x):
-        out, _ = self.gru(x.unsqueeze(1))  # เพิ่ม sequence dim
-        out = self.fc(out[:, -1, :])
-        return out
-
-class LSTMModel(nn.Module):
-    def __init__(self, input_size, hidden_size, output_size):
-        super(LSTMModel, self).__init__()
-        self.lstm = nn.LSTM(input_size, hidden_size, batch_first=True)
-        self.fc = nn.Linear(hidden_size, output_size)
-
-    def forward(self, x):
-        out, _ = self.lstm(x.unsqueeze(1))
-        out = self.fc(out[:, -1, :])
-        return out
-
-
-
 from modules.map_converter import convert_predictions
 
-x_test_file = Path("/app/inputs/X_test.csv")
-y_test_file = Path("/app/inputs/y_test.csv")
-output_file = Path("/app/output/output.csv")
-models_path = Path("/app/models")
-log_file = Path("/app/logs/run.log")
 
-# โหลดข้อมูล
-X_test = pd.read_csv(x_test_file)
-y_test = pd.read_csv(y_test_file)
+class YieldRNNModel(nn.Module):
+    def __init__(self, input_size, hidden_size, num_layers, output_size):
+        super(YieldRNNModel, self).__init__()
+        self.hidden_size = hidden_size
+        self.num_layers = num_layers
+        self.rnn = nn.RNN(input_size, hidden_size, num_layers, batch_first=True, dropout=0.2)
+        self.fc = nn.Linear(hidden_size, output_size)
 
-predictions = []
+    def forward(self, x):
+        h0 = torch.zeros(self.num_layers, x.size(0), self.hidden_size).to(x.device)
 
-# โหลด XGBoost model
-xgb_model_path = models_path / "best_xgboost_pipeline_model.joblib"
-xgb_model = joblib.load(xgb_model_path)
-xgb_pred = xgb_model.predict(X_test)
-predictions.append(xgb_pred)
+        # RNN forward pass
+        out, _ = self.rnn(x, h0)
+
+        # Decode the hidden state of the last time step
+        out = self.fc(out[:, -1, :])
+        return out
+
+class YieldGRUModel(nn.Module):
+    def __init__(self, input_size, num_layers, hidden_size):
+        super(YieldGRUModel, self).__init__()
+        hidden_size = 64
+        self.gru = nn.GRU(input_size, hidden_size, num_layers, batch_first=True)
+        self.fc = nn.Linear(hidden_size, 1)
+
+    def forward(self, x):
+        out, _ = self.gru(x)
+        out = self.fc(out[:, -1, :])
+        return out
+
+class YieldLSTMModel(nn.Module):
+    def __init__(self, input_size, hidden_size, num_layers, output_size):
+        super(YieldLSTMModel, self).__init__()
+        self.hidden_size = hidden_size
+        self.num_layers = num_layers
+
+        self.lstm = nn.LSTM(input_size, hidden_size, num_layers, batch_first=True, dropout=0.2)
+        self.fc = nn.Linear(hidden_size, output_size)
+
+    def forward(self, x):
+        # Initialize hidden and cell states
+        h0 = torch.zeros(self.num_layers, x.size(0), self.hidden_size).to(x.device)
+        c0 = torch.zeros(self.num_layers, x.size(0), self.hidden_size).to(x.device)
+
+        # LSTM forward pass
+        out, _ = self.lstm(x, (h0, c0))
+
+        # Decode the hidden state of the last time step
+        out = self.fc(out[:, -1, :])
+        return out
+
+# Paths
+base_path = Path(__file__).resolve().parent.parent
+models_path = base_path / "models"
+inputs_path = base_path / "inputs"
+outputs_path = base_path / "output"
+outputs_path.mkdir(exist_ok=True)
+
+# Config
+hidden_size = 256
+num_layers = 2
+
+def get_model_type(filename):
+    filename = filename.lower()
+    if "xgboost" in filename:
+        return "xgboost"
+    elif "rnn" in filename:
+        return "rnn"
+    elif "gru" in filename:
+        return "gru"
+    elif "lstm" in filename:
+        return "lstm"
+    else:
+        return "unknown"
+
+def load_input_data(model_type):
+    if model_type == "xgboost":
+        X = pd.read_csv(inputs_path / "X_test.csv")
+        input_size = X.shape[1]
+        return X, input_size
+    else:
+        X = torch.load(inputs_path / "X_test.pt")
+        if len(X.shape) != 3:
+            raise ValueError(f"❌ Tensor shape for DL models should be [batch, seq_len, features], got: {X.shape}")
+        input_size = X.shape[2]
+        return X, input_size
 
 # ฟังก์ชันโหลด PyTorch model
-def load_torch_model(model_path, model_type, input_size, hidden_size=64, output_size=1):
+def load_torch_model(model_path, model_type, input_size):
     if model_type == "rnn":
-        model = SimpleRNNModel(input_size, hidden_size, output_size)
+        model = YieldRNNModel(input_size, hidden_size, num_layers, output_size=1)
     elif model_type == "gru":
-        model = GRUModel(input_size, hidden_size, output_size)
+       
+        model = YieldGRUModel(input_size=input_size, num_layers=num_layers, hidden_size=hidden_size)
     elif model_type == "lstm":
-        model = LSTMModel(input_size, hidden_size, output_size)
+        model = YieldLSTMModel(input_size, hidden_size, num_layers, output_size=1)
     else:
-        raise ValueError("Unknown model type")
-
+        raise ValueError(f"Unknown model type: {model_type}")
     model.load_state_dict(torch.load(model_path, map_location=torch.device("cpu")))
     model.eval()
     return model
 
-# ทำนายด้วย RNN/GRU/LSTM
-input_size = X_test.shape[1]
+def run():
+    for model_file in models_path.iterdir():
+        model_type = get_model_type(model_file.name)
+        print(f"\n📦 Running model: {model_file.name} | type: {model_type}")
 
-model_files = {
-    "gru": "gru_best_model_r2.pth",
-    "lstm": "lstm_best_model_r2.pth",
-    "rnn": "rnn_best_model_r2.pth"
-}
+        try:
+            X, input_size = load_input_data(model_type)
 
-for model_type, filename in model_files.items():
-    try:
-        model = load_torch_model(models_path / filename, model_type, input_size)
-        with torch.no_grad():
-            input_tensor = torch.tensor(X_test.values, dtype=torch.float32)
-            pred = model(input_tensor).numpy().flatten()
-            predictions.append(pred)
-    except RuntimeError as e:
-        print(f"❌ Failed to load {model_type}: {e}")
-        continue
+            if model_type == "xgboost":
+                model = joblib.load(model_file)
+                preds = model.predict(X)
+                df_preds = pd.DataFrame(preds, columns=["predicted_yield"])
 
+            elif model_type in ["rnn", "gru", "lstm"]:
+                model = load_torch_model(model_file, model_type, input_size)
 
-# หาค่าเฉลี่ยผลทำนาย
-y_pred_avg = sum(predictions) / len(predictions)
+                with torch.no_grad():
+                    preds = model(X).squeeze().cpu().numpy()
 
-# รวมผลลัพธ์ออก output.csv
-results = X_test.copy()
-results["y_true"] = y_test
-results["y_pred"] = y_pred_avg
-results.to_csv(output_file, index=False)
+                df_preds = pd.DataFrame(preds, columns=["predicted_yield"])
 
-# เรียกใช้ Map Converter
-convert_predictions(output_file, "/app/output", log_file)
+            else:
+                print(f"❌ Unsupported model type: {model_file.name}")
+                continue
+
+            output_csv = outputs_path / f"{model_file.stem}_predictions.csv"
+            df_preds.to_csv(output_csv, index=False)
+            convert_predictions(output_csv, outputs_path, outputs_path / "log.txt")
+
+        except Exception as e:
+            print(f"🔥 Error running model {model_file.name}: {e}")
+
+if __name__ == "__main__":
+    run()
