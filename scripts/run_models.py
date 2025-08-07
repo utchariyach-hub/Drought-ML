@@ -1,3 +1,6 @@
+import datetime
+import os
+import pathlib
 import pandas as pd
 import joblib
 import torch
@@ -7,6 +10,8 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 import torch.nn as nn
 from modules.map_converter import convert_predictions
+
+
 
 
 class YieldRNNModel(nn.Module):
@@ -135,13 +140,87 @@ def run():
             else:
                 print(f"❌ Unsupported model type: {model_file.name}")
                 continue
+             
+            print(model_file.stem)
+            day,month,year = get_date()
+            print( day,month,year)
 
-            output_csv = outputs_path / f"{model_file.stem}_predictions.csv"
+            pathresult = makeDir(model_file.stem,day,month,year)
+            print(pathresult)
+
+
+            today = f'{year}-{month}-{day}'
+            output_csv = f"{pathresult}/{model_file.stem}_predictions_{today}.csv"
+
             df_preds.to_csv(output_csv, index=False)
             convert_predictions(output_csv, outputs_path, outputs_path / "log.txt")
 
         except Exception as e:
             print(f"🔥 Error running model {model_file.name}: {e}")
 
+def get_date():
+
+    start_date = datetime.date.today() 
+    year = start_date.year
+    month = start_date.month
+    day = start_date.day
+
+    if day > 9:
+        day_folder = f'{day}'
+    else:
+        day_folder = f'0{day}'
+
+    if month > 9:
+        month_folder = f'{month}'
+    else:
+         month_folder = f'0{month}'
+    
+    return day_folder,month_folder,year
+
+def makeDir(type,day,month,year):
+    #old path
+    # path = f"/home/hii/drought/data22/model-data/drought_index/processed/{type}/{year}"
+
+    #new path
+    rootPath = "/app/output/"
+    path = f"/app/output/{type}/{year}"
+
+
+    if pathlib.Path(path).exists() == False:
+        directory = f"{year}"
+        parent_dir = f"{rootPath}{type}"
+        path = os.path.join(parent_dir, directory) 
+        os.makedirs(path) 
+
+        directory = f"{month}"
+        parent_dir = f"{rootPath}{type}/{year}"
+        path = os.path.join(parent_dir, directory) 
+        os.makedirs(path)
+
+        directory = f"{day}"
+        parent_dir = f"{rootPath}{type}/{year}/{month}"
+        path = os.path.join(parent_dir, directory) 
+        os.makedirs(path)  
+    else:
+        path = f"{rootPath}{type}/{year}/{month}"
+        if pathlib.Path(path).exists() == False:
+            directory = f"{month}"
+            parent_dir = f"{rootPath}{type}/{year}"
+            path = os.path.join(parent_dir, directory) 
+            os.makedirs(path) 
+
+            directory = f"{day}"
+            parent_dir = f"{rootPath}{type}/{year}/{month}"
+            path = os.path.join(parent_dir, directory) 
+            os.makedirs(path) 
+        else:
+            path = f"{rootPath}{type}/{year}/{month}/{day}"
+            if pathlib.Path(path).exists() == False:
+                directory = f"{day}"
+                parent_dir = f"{rootPath}{type}/{year}/{month}"
+                path = os.path.join(parent_dir, directory) 
+                os.makedirs(path)
+
+    return path
 if __name__ == "__main__":
     run()
