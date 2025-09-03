@@ -1,1 +1,9 @@
 /output
+*.tif
+*.geojson
+/inputs
+/modules
+/results
+/scripts/__pycache__
+*.zip
+/scripts/Tambon

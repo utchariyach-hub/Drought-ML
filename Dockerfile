@@ -1,26 +1,32 @@
-FROM ubuntu:22.04
+FROM python:3.9-slim
 
-# Prevent interactive prompts
-ENV DEBIAN_FRONTEND=noninteractive
-
-# อัปเดตและติดตั้ง Python + pip + cron
+# Install system dependencies for GDAL, rasterio, geopandas, etc.
 RUN apt-get update && apt-get install -y \
-    python3 \
-    python3-pip \
-    cron \
-    && apt-get clean
+    gdal-bin \
+    libgdal-dev \
+    libspatialindex-dev \
+    python3-dev \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
 
-# สร้างไดเรกทอรีสำหรับโปรเจกต์
+# Set GDAL environment variable (match GDAL version)
+ENV CPLUS_INCLUDE_PATH=/usr/include/gdal
+ENV C_INCLUDE_PATH=/usr/include/gdal
+ENV GDAL_VERSION=3.6.2
+
+# Create app directory
 WORKDIR /app
 
-# คัดลอกไฟล์ทั้งหมดไปยัง container
+# Install Python packages
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy source code
 COPY . .
 
-# ติดตั้ง Python packages
-RUN pip3 install --no-cache-dir -r requirements.txt
-
-# สร้าง log file สำหรับ cron
-RUN touch /app/logs/cron.log
-
+# Default command (optional)
+# CMD ["python", "process.py"]
 # เปิด interactive shell เมื่อ container เริ่มทำงาน
 CMD ["/bin/bash"]
+
+

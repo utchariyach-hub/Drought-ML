@@ -11,6 +11,7 @@ sys.path.append(str(Path(__file__).resolve().parent.parent))
 import torch.nn as nn
 from modules.map_converter import convert_predictions
 
+from feature_extraction import load_and_process_data
 
 
 
@@ -89,12 +90,17 @@ def get_model_type(filename):
     else:
         return "unknown"
 
-def load_input_data(model_type):
+def load_input_data(model_type,input_path):
+
+
     if model_type == "xgboost":
-        X = pd.read_csv(inputs_path / "X_test.csv")
+        input = input_path['input_ml']
+        X = pd.read_csv(input)
         input_size = X.shape[1]
         return X, input_size
     else:
+        input = input_path['input_dl']
+        # X = torch.load(input)
         X = torch.load(inputs_path / "X_test.pt")
         if len(X.shape) != 3:
             raise ValueError(f"❌ Tensor shape for DL models should be [batch, seq_len, features], got: {X.shape}")
@@ -106,28 +112,69 @@ def load_torch_model(model_path, model_type, input_size):
     if model_type == "rnn":
         model = YieldRNNModel(input_size, hidden_size, num_layers, output_size=1)
     elif model_type == "gru":
-       
         model = YieldGRUModel(input_size=input_size, num_layers=num_layers, hidden_size=hidden_size)
     elif model_type == "lstm":
         model = YieldLSTMModel(input_size, hidden_size, num_layers, output_size=1)
     else:
         raise ValueError(f"Unknown model type: {model_type}")
-    model.load_state_dict(torch.load(model_path, map_location=torch.device("cpu")))
+
+    checkpoint = torch.load(model_path, map_location="cpu")
+
+    # ถ้าเป็น state_dict ตรง ๆ
+    if isinstance(checkpoint, dict) and "model_state" in checkpoint:
+        model.load_state_dict(checkpoint["model_state"])
+    else:
+        model.load_state_dict(checkpoint)
+
     model.eval()
     return model
 
+
 def run():
+
+    #feature Extraction 
+    day,month,year = get_date()
+    print( day,month,year)
+
+    
+
+    date_name = f'{year}{month}{day}'
+
+    # กำหนด path ของ log file
+    log_dir = f"/app/logs/{year}/{month}/{day}/logs"
+
+    global log_file
+    log_file = os.path.join(log_dir, f"log_{year}{month}{day}.log")
+
+    # สร้างไดเรกทอรีถ้ายังไม่มี
+    os.makedirs(log_dir, exist_ok=True)
+
+    write_log("เริ่มการทำงาน...\n")
+
+
+
+    try:
+        data_input = load_and_process_data(date_name,year,month,day) 
+    except Exception as e:
+        write_log(f"เริ่มข้อมูลนำเข้าผิดพลาด: {e}\n")
+
+
+
+
     for model_file in models_path.iterdir():
         model_type = get_model_type(model_file.name)
         print(f"\n📦 Running model: {model_file.name} | type: {model_type}")
+        write_log(f"\n📦 Running model: {model_file.name} | type: {model_type}")
 
         try:
-            X, input_size = load_input_data(model_type)
+            X, input_size = load_input_data(model_type,data_input)
 
             if model_type == "xgboost":
                 model = joblib.load(model_file)
                 preds = model.predict(X)
                 df_preds = pd.DataFrame(preds, columns=["predicted_yield"])
+
+                
 
             elif model_type in ["rnn", "gru", "lstm"]:
                 model = load_torch_model(model_file, model_type, input_size)
@@ -142,8 +189,7 @@ def run():
                 continue
              
             print(model_file.stem)
-            day,month,year = get_date()
-            print( day,month,year)
+           
 
             pathresult = makeDir(model_file.stem,day,month,year)
             print(pathresult)
@@ -152,11 +198,21 @@ def run():
             today = f'{year}-{month}-{day}'
             output_csv = f"{pathresult}/{model_file.stem}_predictions_{today}.csv"
 
+              # รวมเข้าด้วยกัน
+            # df_result = pd.concat([X.reset_index(drop=True), df_preds.reset_index(drop=True)], axis=1)
+
+            # print(df_result.head())
+
             df_preds.to_csv(output_csv, index=False)
+
+
             convert_predictions(output_csv, outputs_path, outputs_path / "log.txt")
+
+            write_log(f"\n📦 Running model: {model_file.name} | type: {model_type} สำเร็จ")
 
         except Exception as e:
             print(f"🔥 Error running model {model_file.name}: {e}")
+            write_log(f"Error running model: {e}\n")
 
 def get_date():
 
@@ -222,5 +278,12 @@ def makeDir(type,day,month,year):
                 os.makedirs(path)
 
     return path
+# ฟังก์ชันเขียน log
+def write_log(message):
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with open(log_file, "a", encoding="utf-8") as f:
+        f.write(f"{timestamp} - {message}\n")
+
+
 if __name__ == "__main__":
     run()

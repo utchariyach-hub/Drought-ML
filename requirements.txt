@@ -4,3 +4,9 @@ scikit-learn
 joblib
 xgboost
 torch
+
+geopandas
+rasterio
+shapely
+requests
+
