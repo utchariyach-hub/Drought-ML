@@ -3,9 +3,12 @@
 feature_extraction.py
 ฟังก์ชันโหลดและเตรียมข้อมูล (Feature Extraction)
 """
+from __future__ import annotations
 
 import os
 import glob
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
 import zipfile
 import numpy as np
 import requests
@@ -21,180 +24,574 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
 
-def download_file(url: str, filename: str):
-    """ดาวน์โหลดไฟล์จาก URL ถ้าไฟล์ยังไม่มีในเครื่อง"""
+# ===== ค่าตามไฟล์ v2 =====
+# ===== ฟีเจอร์ TS ให้ตรงไฟล์ v2 =====
+TS_FEATURES: List[str] = [
+    "dri_score","dri_level","dri_mean","dri_max","dri_min","dri_median","dri_majority",
+    "EVI","SMAP","CHIRPS"
+]
 
-    print(url)
-    print(filename)
+# static ต่อพืช (ถ้าไม่พบบางคอลัมน์ จะเติม 0)
+STATIC_PREF_BY_CROP = {
+    "cassava":   ["cass_irr","Casava_PT","YIELD_GWT"],
+    "maize":     ["maize_irr","Maize_PT","YIELD_GWT"],
+    "rice":      ["rice_irr","rice_PT","YIELD_GWT"],
+    "sugarcane": ["sugarC_irr","Sugarcane_PT","YIELD_GWT"],
+}
+STATIC_FALLBACK = ["Irrigation","Soil_potential","YIELD_GWT"]
+
+import pandas as pd
+import numpy as np
+import gc
+from pathlib import Path
+
+# def prepare_input_arrays(df_raw_path: str, df_cycles_path: str, crop_name: str) -> tuple:
+#     """
+#     เตรียมข้อมูลสำหรับ ML model (X_crop, X_critical, X_static, y)
+#     โดยมี error handling ครอบคลุมทั้งฟังก์ชัน
+#     """
+
+#     try:
+#         # --- โหลด df_raw ---
+#         print(f"\n📂 Loading raw crop file: {df_raw_path}")
+#         df_raw = pd.read_csv(df_raw_path)
+#         if "date" not in df_raw.columns:
+#             raise KeyError("'date' column missing in df_raw CSV")
+#         df_raw['date'] = pd.to_datetime(df_raw['date'], errors="coerce")
+
+#         df_raw_thresholded = df_raw
+#         print(f"✅ before Thresholding: {df_raw.shape}")
+#         print(f"✅ after Thresholding:  {df_raw_thresholded.shape}")
+
+#         del df_raw; gc.collect()
+
+#     except FileNotFoundError as e:
+#         print(f"❌ Error: raw file not found -> {e.filename}")
+#         return None, None, None, None
+#     except Exception as e:
+#         print(f"❌ Error in raw file stage: {e}")
+#         return None, None, None, None
+
+#     try:
+#         # --- โหลด df_cycles ---
+#         print(f"\n📂 Loading cycles file: {df_cycles_path}")
+#         df_cycles = pd.read_csv(df_cycles_path)
+
+#         expected_cols = [
+#             "crop_period_start", "crop_period_end",
+#             "critical_period_start", "critical_period_end", "id"
+#         ]
+#         for col in expected_cols:
+#             if col not in df_cycles.columns:
+#                 raise KeyError(f"Missing column '{col}' in df_cycles CSV")
+
+#         # แปลง datetime
+#         df_cycles['crop_period_start'] = pd.to_datetime(df_cycles['crop_period_start'], errors="coerce")
+#         df_cycles['crop_period_end'] = pd.to_datetime(df_cycles['crop_period_end'], errors="coerce")
+#         df_cycles['critical_period_start'] = pd.to_datetime(df_cycles['critical_period_start'], errors="coerce")
+#         df_cycles['critical_period_end'] = pd.to_datetime(df_cycles['critical_period_end'], errors="coerce")
+#         df_cycles['amp_code'] = df_cycles['id'].str.split('_').str[0]
+
+#         print("✅ df_cycles loaded successfully.")
+#         print(df_cycles.head())
+
+#     except FileNotFoundError as e:
+#         print(f"❌ Error: cycles file not found -> {e.filename}")
+#         return None, None, None, None
+#     except Exception as e:
+#         print(f"❌ Error in cycles file stage: {e}")
+#         return None, None, None, None
+
+#     try:
+#         # --- Merge ---
+#         df_merged_thresholded = pd.merge(df_raw_thresholded, df_cycles, on='amp_code')
+#         print(f"✅ Merge success, shape = {df_merged_thresholded.shape}")
+#         del df_raw_thresholded, df_cycles; gc.collect()
+#     except Exception as e:
+#         print(f"❌ Error merging data: {e}")
+#         return None, None, None, None
+
+#     try:
+#         # --- Crop period ---
+#         df_processed = df_merged_thresholded[
+#             (df_merged_thresholded['date'] >= df_merged_thresholded['crop_period_start']) &
+#             (df_merged_thresholded['date'] <= df_merged_thresholded['crop_period_end'])
+#         ].copy()
+#         df_processed['plot_index'] = df_processed['id']
+#         df_processed['day_since_planting'] = (df_processed['date'] - df_processed['crop_period_start']).dt.days
+#         print(f"✅ df_processed rows: {len(df_processed)}")
+
+#         all_plot_indices = sorted(list(df_processed['plot_index'].unique()))
+#         print(f"✅ Unique plot_index: {len(all_plot_indices)}")
+
+#         # --- Critical period ---
+#         df_critical_source_filtered = df_merged_thresholded[
+#             (df_merged_thresholded['date'] >= df_merged_thresholded['critical_period_start']) &
+#             (df_merged_thresholded['date'] <= df_merged_thresholded['critical_period_end'])
+#         ].copy()
+#         del df_merged_thresholded; gc.collect()
+
+#         df_critical_source_filtered['plot_index'] = df_critical_source_filtered['id']
+#         df_processed_critical = df_critical_source_filtered[
+#             df_critical_source_filtered['plot_index'].isin(all_plot_indices)
+#         ].copy()
+#         df_processed_critical['day_since_planting'] = (
+#             df_processed_critical['date'] - df_processed_critical['critical_period_start']
+#         ).dt.days
+#         print(f"✅ df_processed_critical rows: {len(df_processed_critical)}")
+
+#         del df_critical_source_filtered; gc.collect()
+
+#     except Exception as e:
+#         print(f"❌ Error filtering crop/critical period: {e}")
+#         return None, None, None, None
+
+#     # --- Features ---
+#     time_series_features = [
+#         'dri_score', 'dri_level', 'dri_mean', "dri_max", "dri_min",
+#         "dri_median", "dri_majority", 'EVI', 'SMAP', 'CHIRPS'
+#     ]
+#     static_features = ["Irrigation","Soil_potential","YIELD_GWT"]
+#     possible_targets = ["Yield", "YIELD", "yield", f"Yield_{crop_name}", f"YIELD_{crop_name.upper()}"]
+#     target_variable = None
+#     for col in possible_targets:
+#         if col in df_processed.columns:
+#             target_variable = col
+#             break
+
+#     # def create_timeseries_tensor_optimized(df, master_indices, features, fill_val=0):
+#     #     pivot_df = df.pivot_table(
+#     #         index='plot_index',
+#     #         columns='day_since_planting',
+#     #         values=features,
+#     #         fill_value=fill_val
+#     #     )
+#     #     pivot_df = pivot_df.reindex(master_indices, fill_value=fill_val)
+
+#     #     if pivot_df.columns.empty:
+#     #         n_timesteps = 0
+#     #     else:
+#     #         n_timesteps = int(pivot_df.columns.get_level_values('day_since_planting').max() + 1)
+
+#     #     n_features = len(features)
+#     #     n_samples = len(master_indices)
+#     #     tensor = np.full((n_samples, n_timesteps, n_features), fill_value=fill_val, dtype=np.float32)
+
+#     #     for i, feature in enumerate(features):
+#     #         feature_pivot = pivot_df[feature].fillna(fill_val)
+#     #         tensor[:, :, i] = feature_pivot.values
+#     #     return tensor
+#     def create_timeseries_tensor_optimized(df, master_indices, features, fill_val=0):
+#         try:
+#             # คำนวณจำนวน timestep สูงสุด
+#             max_t = int(df["day_since_planting"].max()) if not df.empty else 0
+#             n_timesteps = max_t + 1
+#             n_features = len(features)
+#             n_samples = len(master_indices)
+
+#             tensor = np.full((n_samples, n_timesteps, n_features), fill_val, dtype=np.float32)
+
+#             for i, feature in enumerate(features):
+#                 if feature not in df.columns:
+#                     print(f"⚠️ Feature '{feature}' missing, fill with {fill_val}")
+#                     continue
+
+#                 # pivot เฉพาะ feature นั้น
+#                 sub = df.pivot(index="plot_index", columns="day_since_planting", values=feature)
+#                 sub = sub.reindex(master_indices).fillna(fill_val)
+
+#                 arr = sub.values
+#                 # pad timestep ให้ครบ
+#                 if arr.shape[1] < n_timesteps:
+#                     pad = np.full((arr.shape[0], n_timesteps - arr.shape[1]), fill_val, dtype=np.float32)
+#                     arr = np.hstack([arr, pad])
+
+#                 tensor[:, :, i] = arr[:, :n_timesteps]
+
+#             return tensor
+#         except Exception as e:
+#             print(f"❌ Error in create_timeseries_tensor_optimized: {e}")
+#             return None
+
+#     try:
+#         # --- Build arrays ---
+#         # --- Build arrays ---
+#         print("\n🚀 Preparing tensors...")
+
+#         # บังคับให้ time_series_features เป็นตัวเลขทั้งหมด
+#         for col in time_series_features + static_features + [target_variable]:
+#             if col in df_processed.columns:
+#                 df_processed[col] = pd.to_numeric(df_processed[col], errors="coerce")
+#             if col in df_processed_critical.columns:
+#                 df_processed_critical[col] = pd.to_numeric(df_processed_critical[col], errors="coerce")
+
+#         # ทำ tensor
+#         X_crop = create_timeseries_tensor_optimized(df_processed, all_plot_indices, time_series_features)
+#         X_critical = create_timeseries_tensor_optimized(df_processed_critical, all_plot_indices, time_series_features)
+
+#         # Static
+#         X_static_df = df_processed.groupby('plot_index')[static_features].first()
+#         X_static_df = X_static_df.reindex(all_plot_indices).fillna(0)
+#         X_static = X_static_df.values.astype('float32')
+
+#         # Target
+#         y_df = df_processed.groupby('plot_index')[target_variable].first().to_frame()
+#         y_df = y_df.reindex(all_plot_indices).fillna(0)
+#         y = y_df.values.astype('float32')
+
+#         print(f"✅ X_crop: {X_crop.shape}, X_critical: {X_critical.shape}, X_static: {X_static.shape}, y: {y.shape}")
+
+#         assert X_crop.shape[0] == X_critical.shape[0] == X_static.shape[0] == y.shape[0], \
+#             "Samples count mismatch between X and y"
+
+#         print("\n🎉 Data preparation completed successfully!")
+
+#         # แก้ส่วนเซฟ mapping
+#         mapping_df = df_processed.groupby("plot_index").first().reset_index()
+
+#         # เลือกคอลัมน์ที่ต้องการเก็บ
+#         keep_cols = ["plot_index", "amp_code", "id"]
+
+#         # บวก target เข้าไปด้วย
+#         mapping_df = mapping_df[keep_cols].copy()
+#         mapping_df["target"] = y.ravel()
+
+#         return X_crop, X_critical, X_static, y,mapping_df
+#     except Exception as e:
+#         print(e)
 
 
-    if not os.path.exists(filename):
-        print(f"Downloading {filename} ...")
-        r = requests.get(url)
-        with open(filename, "wb") as f:
-            f.write(r.content)
 
+
+def prepare_input_arrays(df_raw_path: str, df_cycles_path: str, crop_name: str) -> tuple:
+    """
+    เตรียมข้อมูลสำหรับ ML model (X_crop, X_critical, X_static, y, mapping_df)
+    พร้อม debug print เพื่อตรวจว่ามี record หายไปตรงไหน
+    """
+
+    print('df_cycles_path',df_cycles_path)
+
+    try:
+        print(f"\n📂 Loading raw crop file: {df_raw_path}")
+        df_raw = pd.read_csv(df_raw_path)
+        if "date" not in df_raw.columns:
+            raise KeyError("'date' column missing in df_raw CSV")
+        df_raw['date'] = pd.to_datetime(df_raw['date'], errors="coerce")
+        df_raw_thresholded = df_raw
+        print(f"✅ Raw data loaded: {df_raw_thresholded.shape}")
+        del df_raw; gc.collect()
+    except Exception as e:
+        print(f"❌ Error loading raw data: {e}")
+        return None, None, None, None, None
+
+    try:
+        print(f"\n📂 Loading cycles file: {df_cycles_path}")
+        df_cycles = pd.read_csv(df_cycles_path)
+        required = ["crop_period_start","crop_period_end","critical_period_start","critical_period_end","id"]
+        for col in required:
+            if col not in df_cycles.columns:
+                raise KeyError(f"Missing column {col}")
+        for col in required[:-1]:
+            df_cycles[col] = pd.to_datetime(df_cycles[col], errors="coerce")
+        df_cycles["amp_code"] = df_cycles["id"].astype(str).str.split("_").str[0]
+        print(f"✅ Cycles loaded: {df_cycles.shape}")
+    except Exception as e:
+        print(f"❌ Error loading cycles: {e}")
+        return None, None, None, None, None
+
+    try:
+        df_merged_thresholded = pd.merge(df_raw_thresholded, df_cycles, on='amp_code')
+        print(f"✅ Merge success: {df_merged_thresholded.shape}")
+        del df_raw_thresholded, df_cycles; gc.collect()
+    except Exception as e:
+        print(f"❌ Error merging: {e}")
+        return None, None, None, None, None
+
+    try:
+        # crop period
+        df_processed = df_merged_thresholded[
+            (df_merged_thresholded['date'] >= df_merged_thresholded['crop_period_start']) &
+            (df_merged_thresholded['date'] <= df_merged_thresholded['crop_period_end'])
+        ].copy()
+        df_processed['plot_index'] = df_processed['id']
+        df_processed['day_since_planting'] = (df_processed['date'] - df_processed['crop_period_start']).dt.days
+        all_plot_indices = sorted(df_processed['plot_index'].unique())
+        print(f"✅ Crop period: rows={len(df_processed)}, unique plot_index={len(all_plot_indices)}")
+
+        # critical period
+        df_critical_source_filtered = df_merged_thresholded[
+            (df_merged_thresholded['date'] >= df_merged_thresholded['critical_period_start']) &
+            (df_merged_thresholded['date'] <= df_merged_thresholded['critical_period_end'])
+        ].copy()
+        df_critical_source_filtered['plot_index'] = df_critical_source_filtered['id']
+        df_processed_critical = df_critical_source_filtered[
+            df_critical_source_filtered['plot_index'].isin(all_plot_indices)
+        ].copy()
+        df_processed_critical['day_since_planting'] = (
+            df_processed_critical['date'] - df_processed_critical['critical_period_start']
+        ).dt.days
+        print(f"✅ Critical period: rows={len(df_processed_critical)}, unique plot_index={df_processed_critical['plot_index'].nunique()}")
+
+        del df_merged_thresholded, df_critical_source_filtered; gc.collect()
+    except Exception as e:
+        print(f"❌ Error filtering crop/critical period: {e}")
+        return None, None, None, None, None
+
+    # features
+    time_series_features = ['dri_score','dri_level','dri_mean',"dri_max","dri_min","dri_median","dri_majority",'EVI','SMAP','CHIRPS']
+    static_features = ["Irrigation","Soil_potential","YIELD_GWT"]
+    possible_targets = ["Yield","YIELD","yield",f"Yield_{crop_name}",f"YIELD_{crop_name.upper()}"]
+    target_variable = next((c for c in possible_targets if c in df_processed.columns), None)
+
+    def create_timeseries_tensor_optimized(df, master_indices, features, fill_val=0.0):
+        if df.empty:
+            print(f"⚠️ No records found for {features} → returning zeros")
+            return np.zeros((len(master_indices), 1, len(features)), dtype=np.float32)
+
+        try:
+            max_t = int(df["day_since_planting"].max()) if not df.empty else 0
+            n_timesteps = max_t + 1
+            n_features = len(features)
+            n_samples = len(master_indices)
+
+            tensor = np.full((n_samples, n_timesteps, n_features), fill_val, dtype=np.float32)
+
+            for i, feat in enumerate(features):
+                if feat not in df.columns:
+                    print(f"⚠️ Feature {feat} missing → filled with {fill_val}")
+                    continue
+
+                sub = df.pivot(index="plot_index", columns="day_since_planting", values=feat)
+                sub = sub.reindex(master_indices).fillna(fill_val)
+
+                arr = sub.values.astype(np.float32)
+
+                # pad/truncate to match n_timesteps
+                if arr.shape[1] < n_timesteps:
+                    pad = np.full((arr.shape[0], n_timesteps - arr.shape[1]), fill_val, dtype=np.float32)
+                    arr = np.hstack([arr, pad])
+                elif arr.shape[1] > n_timesteps:
+                    arr = arr[:, :n_timesteps]
+
+                tensor[:, :, i] = arr
+
+            return tensor
+        except Exception as e:
+            print(f"❌ Error in create_timeseries_tensor_safe: {e}")
+            return np.zeros((len(master_indices), 1, len(features)), dtype=np.float32)
+
+    try:
+        print("\n🚀 Preparing tensors...")
+
+        # force numeric
+        for col in time_series_features + static_features + ([target_variable] if target_variable else []):
+            if col in df_processed.columns:
+                df_processed[col] = pd.to_numeric(df_processed[col], errors="coerce")
+            if col in df_processed_critical.columns:
+                df_processed_critical[col] = pd.to_numeric(df_processed_critical[col], errors="coerce")
+
+        # arrays
+        X_crop = create_timeseries_tensor_optimized(df_processed, all_plot_indices, time_series_features)
+        X_critical = create_timeseries_tensor_optimized(df_processed_critical, all_plot_indices, time_series_features)
+
+        X_static_df = df_processed.groupby('plot_index')[static_features].first()
+        X_static_df = X_static_df.reindex(all_plot_indices).fillna(0)
+        X_static = X_static_df.values.astype('float32')
+
+        if target_variable:
+            y_df = df_processed.groupby('plot_index')[target_variable].first().to_frame()
+            y_df = y_df.reindex(all_plot_indices).fillna(0)
+            y = y_df.values.astype('float32')
+        else:
+            y = np.zeros((len(all_plot_indices),1),dtype='float32')
+
+        # mapping
+        mapping_df = pd.DataFrame({"plot_index": all_plot_indices})
+        mapping_extra = df_processed.groupby("plot_index").first()[["amp_code","id"]].reset_index()
+        mapping_df = mapping_df.merge(mapping_extra,on="plot_index",how="left")
+        mapping_df["target"] = y.ravel()
+
+        # --- debug record counts ---
+        print("\n🔍 DEBUG: Record count check")
+        print(f"Total master plot_index: {len(all_plot_indices)}")
+        print(f"In df_processed: {df_processed['plot_index'].nunique()}")
+        print(f"In df_processed_critical: {df_processed_critical['plot_index'].nunique()}")
+        print(f"In X_static: {X_static.shape[0]}")
+        print(f"In y: {y.shape[0]}")
+        print(f"In mapping_df: {mapping_df.shape[0]}")
+
+        missing_in_y = set(all_plot_indices) - set(y_df.index)
+        if missing_in_y:
+            print(f"⚠️ Missing in y: {len(missing_in_y)} records")
+
+        missing_in_crop = set(all_plot_indices) - set(df_processed['plot_index'].unique())
+        if missing_in_crop:
+            print(f"⚠️ Missing in crop df: {len(missing_in_crop)} records")
+
+        missing_in_crit = set(all_plot_indices) - set(df_processed_critical['plot_index'].unique())
+        if missing_in_crit:
+            print(f"⚠️ Missing in critical df: {len(missing_in_crit)} records")
+
+        return X_crop,X_critical,X_static,y,mapping_df
+    except Exception as e:
+        print(f"❌ Error creating arrays: {e}")
+        return None,None,None,None,None
+
+
+
+
+def save_prepared_arrays_safe(outdir, crop_key,
+                              X_crop, X_critical, X_static, y,
+                              mapping_df, all_plot_indices):
+    outdir = Path(outdir); outdir.mkdir(parents=True, exist_ok=True)
+
+    # เช็ค sample count
+    n = len(all_plot_indices)
+    assert X_crop.shape[0] == X_critical.shape[0] == X_static.shape[0] == y.shape[0] == n, \
+        f"❌ Sample count mismatch: crop={X_crop.shape[0]}, crit={X_critical.shape[0]}, static={X_static.shape[0]}, y={y.shape[0]}, mapping={n}"
+
+    # เซฟ array
+    np.save(outdir / f"X_crop_{crop_key}.npy", X_crop)
+    np.save(outdir / f"X_critical_{crop_key}.npy", X_critical)
+    np.save(outdir / f"X_static_{crop_key}.npy", X_static)
+    np.save(outdir / f"y_{crop_key}.npy", y)
+
+    # เซฟ mapping
+    mapping_df.to_csv(outdir / f"mapping_{crop_key}.csv", index=False, encoding="utf-8")
+
+    print(f"✅ Saved arrays + mapping for {crop_key} in {outdir}")
+
+def save_prepared_arrays(outdir: str | Path, crop_key: str,
+                         X_crop, X_critical, X_static, y, plot_indices,mapping_df):
+    outdir = Path(outdir)
+    outdir.mkdir(parents=True, exist_ok=True)
+
+  
+
+    np.save(outdir / f"X_crop_{crop_key}.npy", X_crop)
+    np.save(outdir / f"X_critical_{crop_key}.npy", X_critical)
+    np.save(outdir / f"X_static_{crop_key}.npy", X_static)
+
+    mapping_df.to_csv(outdir / f"mapping_{crop_key}.csv", index=False, encoding="utf-8")
+
+
+
+
+
+
+#     print(f"✅ Saved prepared arrays for {crop_key} into {outdir}")
+
+
+# ---------- API หลัก (สำหรับเรียกจากไฟล์อื่น) ----------
+def prepare_inputs(
+    ts_paths: Dict[str, str],
+    cycles_paths: Dict[str, List[str]],
+    outdir: str | Path,
+) -> Dict[str, Dict[str, str]]:
+    """
+    เตรียมอินพุตตามแนวไฟล์ v2 (no-rescue; อนุญาตให้ n_crop != n_crit)
+    - sequences: X_crop_*.npy, X_critical_*.npy, X_static_*.npy, mapping_*.csv
+    - windows  : Xw_{crop}_{context}_{W}d_s{stride}.npy, mapping_windows_*.csv
+    """
+    outdir = Path(outdir); outdir.mkdir(parents=True, exist_ok=True)
+
+    # load TS per crop
+    ts_by_crop: Dict[str, pd.DataFrame] = {}
+    for crop, p in ts_paths.items():
+
+        print(crop,p)
+        df = pd.read_csv(p)
+        if "amp_code" not in df.columns or "date" not in df.columns:
+            raise KeyError(f"[{crop}] TS ต้องมี 'amp_code' และ 'date'")
+        ts_by_crop[crop] = df
+
+        if crop == 'cassava' :
+            cp =  f"/app/data/Crop_period/dummy_planting_dates_{crop}.csv"
+        elif crop == 'sugarcane':
+             cp = f"/app/data/Crop_period/dummy_planting_dates_{crop}.csv"
+        elif crop == 'rice':
+             cp = f"/app/data/Crop_period/dummy_planting_dates_ricePee.csv"
+        elif crop == 'maize':
+             cp = f"/app/data/Crop_period/dummy_planting_dates_cornC1.csv"
+
+        X_crop, X_critical, X_static, y,mapping_df = prepare_input_arrays(
+            p,
+            cp,
+            crop
+            
+        )
+        print(X_crop)
+        # print(X_crop,X_critical,X_static,y)
+        # 2. บันทึกไฟล์ออกมา (สำหรับ infer)
+        all_plot_indices = list(range(X_crop.shape[0]))  # หรือส่งมาจาก prepare_input_arrays ก็ได้
+        save_prepared_arrays(outdir,crop,
+                            X_crop, X_critical, X_static, y, all_plot_indices,mapping_df)
+
+        # save_prepared_arrays_safe(
+        #         outdir="prepared_inputs",
+        #         crop_key="cassava",
+        #         X_crop=X_crop,
+        #         X_critical=X_critical,
+        #         X_static=X_static,
+        #         y=y,
+        #         mapping_df=mapping_df,
+        #         all_plot_indices=mapping_df["plot_index"].tolist()
+        # )
+
+
+
+
+    
+    return 
 
 def load_and_process_data(date_name,year,month,day) -> pd.DataFrame:
     """
     โหลดข้อมูลและทำ Feature Extraction
     return: DataFrame ที่รวม features แล้ว
     """
-    # dri_raw = f'/app/inputs/DRI/{year}/{month}/{day}/DRI_{year}{month}{day}.csv'
-    # dri_df = pd.read_csv(dri_raw)
+    
+    #prepare input 
+    input_rice = f'/app/data/DRI/{year}/{month}/{day}/rice_{year}{month}{day}.csv'
+    input_maize = f'/app/data/DRI/{year}/{month}/{day}/maize_{year}{month}{day}.csv'
+    input_cassava = f'/app/data/DRI/{year}/{month}/{day}/cassava_{year}{month}{day}.csv'
+    input_sugarcane = f'/app/data/DRI/{year}/{month}/{day}/sugarcane_{year}{month}{day}.csv'
 
-    # dri_df["tambon_id"] = "TH" + dri_df["tambon_id"].astype(str)
-    # dri_df = dri_df.rename(columns={"tambon_id": "Tambon_id"})
-    # dri_df = dri_df.rename(columns={"dri_level": "DRI"})
-    # dri_df = dri_df.rename(columns={"event_date": "date"})
-
-    # dri_df = dri_df.drop(columns=["tambon", "district","province","dri_score","dri_meaning","time"])
-
-    # # สุ่มค่าในช่วงที่กำหนด
-    # np.random.seed(42)  # fix ค่า random ให้ reproducible
-    # dri_df["EVI"]  = np.random.uniform(0.0, 0.5, size=len(dri_df))   
-    # dri_df["pric"] = np.random.uniform(0, 25, size=len(dri_df))     
-    # dri_df["smap"] = np.random.uniform(0.0, 0.32, size=len(dri_df)) 
-    # dri_df["irrigation"] = np.random.choice([0, 1], size=len(dri_df))
-    # dri_df["Yield"] = 0
- 
-
-    # print(dri_df)
-    # dri_df.head()
+    ts_paths = {
+    "cassava":   input_cassava,
+    "maize":     input_maize,
+    "rice":     input_rice,
+    "sugarcane": input_sugarcane,
+    }
 
 
+    cycles_paths = {
+        "cassava":   ["/app/data/Crop_period/Cassava_CP.csv"],
+        "maize":     ["/app/data/Crop_period/Corn_C1_CP.csv", "/app/data/Crop_period/Corn_C2_CP.csv"],
+        "rice":      ["/app/data/Crop_period/Rice_pee_CP.csv", "/app/data/Crop_period/Rice_prang_CP.csv"],
+        "sugarcane": ["/app/data/Crop_period/Sugarcane_CP.csv"],
 
+    }
 
+    outdir = f"/app/data/DRI/{year}/{month}/{day}/"  # โฟลเดอร์ผลลัพธ์
 
+    print(outdir)
 
-
-    tambon_zip="Tambon.zip"
-    crop_area_csv="Tam_crop_area.csv"
-    tambon_dir="Tambon/"
-
-    # 1) Download files (ถ้ายังไม่มี)
-    download_file(
-        "https://drive.usercontent.google.com/uc?id=1X1SKq7Fi3Gy11taRUU6dUEV91QPFwMb2&export=download",
-        tambon_zip
-    )
-    download_file(
-        "https://drive.usercontent.google.com/uc?id=1XhYDrAdnAHttSklJitHe-_jkg3WZZVcW&export=download",
-        crop_area_csv
+    summary = prepare_inputs(
+        ts_paths=ts_paths,
+        cycles_paths=cycles_paths,
+        outdir=outdir,
+       
     )
 
-    # 2) Unzip Tambon dataset
-    if not os.path.exists(tambon_dir):
-        with zipfile.ZipFile(tambon_zip, 'r') as zip_ref:
-            zip_ref.extractall(tambon_dir)
 
-    # 3) รวมข้อมูล CSV หลายไฟล์
-    all_files = glob.glob(os.path.join(tambon_dir, "Tambon_Cas*.csv"))
-    li = []
-    for filename in all_files:
-        df_temp = pd.read_csv(filename, index_col=None, header=0)
-        print(f"path: {filename} >> {len(df_temp)} records")
-        li.append(df_temp)
+    
 
-    df = pd.concat(li, axis=0, ignore_index=True)
-    print(f"Total records after concat: {len(df)}")
-
-    # 4) Merge crop area
-    df_crop_area = pd.read_csv(crop_area_csv)
-    df_crop_area["area_Rice"] = df_crop_area['area_CasSa']
-
-    # df = pd.merge(
-    #     dri_df,
-    #     df_crop_area[['Tambon_id', 'area_Rice', 'area_tambon']],
-    #     on='Tambon_id',
-    #     how='left'
-    # )
-
-    df = pd.merge(
-        df,
-        df_crop_area[['Tambon_id', 'area_Rice', 'area_tambon']],
-        on='Tambon_id',
-        how='left'
-    )
-
-    # 5) Feature Engineering
-    df['date'] = pd.to_datetime(df['date'])
-
-    print(df['date'] )
-    df = df.sort_values(['Tambon_id', 'date'])
-
-    df['month'] = df['date'].dt.month
-    df['year'] = df['date'].dt.year
-    df['season'] = df['month'].apply(
-        lambda x: "summer" if x in [2,3,4,5]
-        else ("rainy" if x in [6,7,8,9] else "cool")
-    )
-
-    print(df['season'])
-
-    # One-hot encoding
-    one_hot = pd.get_dummies(df['season'], dtype=int)
-    df = df.drop('season', axis=1).join(one_hot)
+    return True
 
 
 
-    df['day_of_year'] = df['date'].dt.dayofyear # 1-365
-    df['day_of_week'] = df['date'].dt.dayofweek # Monday=0, Sunday=6.
-    df['day_of_year_sin'] = np.sin(2 * np.pi * df['day_of_year'] / 365.25) # Cyclic encoding
-    df['day_of_year_cos'] = np.cos(2 * np.pi * df['day_of_year'] / 365.25) # Cyclic encoding
 
-    grouped = df.groupby(['Tambon_id', 'year'])
-
-    # หาค่าเฉลี่ยใน 5, 15 วันของ features ต่างๆ
-    for window in [5, 15]:
-        df[f'DRI_roll_mean_{window}'] = grouped['DRI'].transform(lambda x: x.rolling(window, min_periods=1).mean())
-        df[f'EVI_roll_mean_{window}'] = grouped['EVI'].transform(lambda x: x.rolling(window, min_periods=1).mean())
-        df[f'pric_roll_mean_{window}'] = grouped['pric'].transform(lambda x: x.rolling(window, min_periods=1).mean())
-        df[f'smap_roll_mean_{window}'] = grouped['smap'].transform(lambda x: x.rolling(window, min_periods=1).mean())
-
-    grouped = df.groupby(['Tambon_id', 'year'])
-
-    # ดึงค่าย้อนหลัง 7 วันของ features
-    for window in [7]:
-        df[f'DRI_lag_{window}'] = grouped['DRI'].shift(window) # เลื่อนแถวไป 7 แถว
-        df[f'DRI_lag_{window}'] = df[f'DRI_lag_{window}'].bfill() #ใน 7 วันแรกจะไม่มีค่าย้อนหลังเราจะใช้วิธีเอาค่าของ วันที่ 7 มาแทน
-        df[f'EVI_lag_{window}'] = grouped['EVI'].shift(window)
-        df[f'EVI_lag_{window}'] = df[f'EVI_lag_{window}'].bfill()
-        df[f'pric_lag_{window}'] = grouped['pric'].shift(window)
-        df[f'pric_lag_{window}'] = df[f'pric_lag_{window}'].bfill()
-        df[f'smap_lag_{window}'] = grouped['smap'].shift(window)
-        df[f'smap_lag_{window}'] = df[f'smap_lag_{window}'].bfill()
-    df.head(10)
-
-    # ดูค่าความเปลี่ยนแปลงของ DRI เมื่อ 7 วันก่อนเทียบกับปัจจุบัน
-    df["DRI_change_weekly"] = df["DRI"] - df['DRI_lag_7']
-    df[["Tambon_id", "DRI", "DRI_lag_7","DRI_change_weekly"]].tail(10)
-
-    # cum_dri_stress ค่าความเครียดสะสม โดยคิดจาก เมิ่อ dri เกิน threshold (3) ไปถือว่าอยู่ใน critical stage
-    df["stress_day"] = df["DRI"] >= 3
-    df["cum_dri_stress"] = df.groupby(['Tambon_id', 'year'])['stress_day'].cumsum()
-    df = df.drop('stress_day',axis = 1)
-    df[["Tambon_id", "DRI", "cum_dri_stress",]].tail(10)
-
-    # ตั้งเกณฑ์ให้กับ pric ว่าเมื่อมีค่ามากกว่า 1.0 mm ถือว่าวันนั้นฝนตก
-    df["is_rain"] = df["pric"] >= 1.0
-    df[["Tambon_id", "pric", "is_rain",]].tail(10)
-
-    df = df.sort_values(by=['Tambon_id', 'date']).reset_index(drop=True)
-
-    feature_cols = [col for col in df.columns ]
-    # print(feature_cols)
-
-
-    # print(df.head())
-    output = f'/app/inputs/{year}/{month}/{day}/{date_name}.csv'
-    output_dl = f'/app/inputs/{year}/{month}/{day}/{date_name}.pt'
-
-    dir = f'/app/inputs/{year}/{month}/{day}'
-
-    ml_input(df,dir,output)
-    dl_input(df,dir,output_dl)
-
-    return {"input_dl":output_dl,"input_ml":output}
+    
 
 
     
@@ -202,129 +599,3 @@ def load_and_process_data(date_name,year,month,day) -> pd.DataFrame:
 
 
 
-def ml_input(df,dir,output):
-    #for ML
-    grouped = df.groupby(['Tambon_id', 'year'])
-    aggregated_features_list=[]
-    for tambon_id, group_data in grouped:
-
-        # print(tambon_id)
-        # print(group_data)
-        # สร้างคุณลักษณะสรุปจาก DRI
-        dri_features = {
-            'Tambon_id': tambon_id,
-            'irrigation': int(group_data["irrigation"].median()),
-            'Yield': group_data["Yield"].median(),
-            'mean_DRI': group_data["DRI"].mean(),
-            'median_DRI': group_data["DRI"].median(),
-            'std_DRI': group_data["DRI"].std(),
-            'min_DRI': group_data["DRI"].min(),
-            'max_DRI': group_data["DRI"].max(),
-            'sum_DRI': group_data["DRI"].sum(),
-            'count_DRI_records': group_data["DRI"].count(), # จำนวนวันที่มีข้อมูล DRI
-            'mean_DRI_roll_5': group_data["DRI_roll_mean_5"].mean(),
-            'mean_DRI_roll_15': group_data["DRI_roll_mean_15"].mean(),
-            'season_summer_days': int(group_data["summer"].sum()),
-            'season_rainy_days': int(group_data["rainy"].sum()),
-            'season_cool_days': int(group_data["cool"].sum()),
-            'max_cum_dri_stress': int(group_data["cum_dri_stress"].max()),
-            'rain_days': group_data["is_rain"].count(),
-            'area_Rice': group_data["area_Rice"].median(),
-            'area_tambon': group_data["area_Rice"].median(),
-        }
-        aggregated_features_list.append(dri_features)
-    
-
-    final_df = pd.DataFrame(aggregated_features_list)
-    final_df = final_df.drop(columns=["Tambon_id", "Yield"])
-    print(final_df)
-    print("output",output)
-
-
-
-
-    if os.path.exists(dir):
-        print("The file exists.")
-        final_df.to_csv(output, index=False, encoding="utf-8-sig")
-
-    else:
-        os.makedirs(dir)
-        print("The file does not exist.")
-        final_df.to_csv(output, index=False, encoding="utf-8-sig")
-
-def dl_input(df,dir,output):
-    
-    print('before')
-    print(df.head(1))
-    df['Tambon_id_year'] = df.apply(lambda x: (x['Tambon_id'], x['year']), axis=1)
-    print('after')
-    print(df.head(1))
-
-
-    features_to_drop = ['Yield', 'Tambon_id',"date","year","Tambon_id_year"] # Adjust this list as needed
-    feature_cols = [col for col in df.columns if col not in features_to_drop]
-    target_col = 'Yield'
-    print(feature_cols)
-    print(feature_cols)
-
-    train_dl_df = df
-
-    test_dl_df = df
-
-
-
-    scaler_X_train = MinMaxScaler()
-    scaler_X_test = MinMaxScaler()
-
-    train_dl_df[feature_cols] = scaler_X_train.fit_transform(train_dl_df[feature_cols])
-    test_dl_df[feature_cols] = scaler_X_train.transform(test_dl_df[feature_cols])
-    train_dl_df.head()
-
-    agg_dict = {col: lambda x: x.tolist() for col in feature_cols}
-    agg_dict[target_col] = 'last'
-    train_df_sequential = train_dl_df.groupby(['Tambon_id', 'year']).agg(agg_dict).reset_index()
-    train_df_sequential['feature_sequence'] = train_df_sequential[feature_cols].values.tolist()
-    train_df_final = train_df_sequential[['feature_sequence', target_col]].copy()
-
-    test_df_sequential = test_dl_df.groupby(['Tambon_id', 'year']).agg(agg_dict).reset_index()
-    test_df_sequential['feature_sequence'] = test_df_sequential[feature_cols].values.tolist()
-    test_df_final = test_df_sequential[['feature_sequence', target_col]].copy()
-
-    train_df_final.head()
-
-    def combine_feature_lists_into_sequences(row, feature_columns):
-        feature_lists = [row[col] for col in feature_columns]
-        max_len = max(len(lst) for lst in feature_lists)
-
-        # Pad individual feature lists if they are not all the same length (shouldn't happen with correct groupby/agg)
-
-        padded_feature_lists = [lst + [0.0] * (max_len - len(lst)) for lst in feature_lists]
-        combined_sequence = np.array(padded_feature_lists).T.tolist()
-        return combined_sequence
-
-
-    train_df_sequential['feature_sequence'] = train_df_sequential.apply(
-        lambda row: combine_feature_lists_into_sequences(row, feature_cols), axis=1
-    )
-    test_df_sequential['feature_sequence'] = test_df_sequential.apply(
-        lambda row: combine_feature_lists_into_sequences(row, feature_cols), axis=1
-    )
-
-    train_df_final = train_df_sequential[['feature_sequence', target_col]].copy() # target_col is directly available now
-    test_df_final = test_df_sequential[['feature_sequence', target_col]].copy() 
-
-    print(test_df_final)
-
-    if os.path.exists(dir):
-        print("The file exists.")
-        torch.save(test_df_final,output)
-
-    else:
-        os.makedirs(dir)
-        print("The file does not exist.")
-        torch.save(test_df_final,output)
-
-
-
-def aggregate_features(x):
-    return list(x.values)

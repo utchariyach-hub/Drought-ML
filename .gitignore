@@ -7,3 +7,10 @@
 /scripts/__pycache__
 *.zip
 /scripts/Tambon
+/2015-2022
+/2015
+data/result/.DS_Store
+data/result/2025/.DS_Store
+data/result/2025/10/.DS_Store
+*.xml
+scripts/get_dri.sh
