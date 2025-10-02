@@ -25,8 +25,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Default command (optional)
-# CMD ["python", "process.py"]
+CMD ["python3", "run_models.py"]
 # เปิด interactive shell เมื่อ container เริ่มทำงาน
-CMD ["/bin/bash"]
+# CMD ["/bin/bash"]
 
 
