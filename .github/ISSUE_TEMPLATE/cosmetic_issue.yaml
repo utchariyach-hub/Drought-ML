@@ -1,0 +1,45 @@
+name: 🎨 Cosmetic Issue
+description: รายงานปัญหาด้านความสวยงาม UI/UX ที่ไม่กระทบการใช้งานโดยตรง
+title: "[Cosmetic]: "
+labels: ["type:cosmetic", "priority:low", "status:triage"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        โปรดรายงานเฉพาะปัญหาด้าน **UI ความสวยงาม หรือความสม่ำเสมอของหน้าจอ** ที่ไม่ส่งผลต่อการทำงานของระบบโดยตรง เช่น alignment, font, spacing, สี หรือ layout ไม่ตรงตาม design
+
+  - type: checkboxes
+    attributes:
+      label: การตรวจสอบเบื้องต้น
+      options:
+        - label: ✅ ฉันได้ค้นหาใน Issues แล้ว และไม่พบว่าเคยมีการรายงานไว้ก่อน
+          required: true
+
+  - type: textarea
+    attributes:
+      label: รายละเอียดของปัญหา
+      description: อธิบายลักษณะของปัญหาที่พบ
+      placeholder: เช่น ตัวหนังสือในปุ่มใหญ่เกินไปเมื่อเปิดในมือถือ
+    validations:
+      required: true
+
+  - type: input
+    attributes:
+      label: หน้าที่พบปัญหา / URL
+      placeholder: เช่น /login หรือ https://example.com/login
+
+  - type: textarea
+    attributes:
+      label: Screenshot หรือหลักฐานประกอบ
+      description: แนบภาพที่ชี้ให้เห็นปัญหาชัดเจน เช่น วงแดง UI ที่เบี้ยว
+
+  - type: dropdown
+    attributes:
+      label: ความเร่งด่วน
+      description: ระดับความสำคัญของปัญหานี้
+      options:
+        - ไม่เร่งด่วน (UI minor, cosmetic only)
+        - ควรปรับปรุงก่อน release
+        - มีผลต่อความน่าเชื่อถือ (เช่น ดูไม่เป็นมืออาชีพ)
