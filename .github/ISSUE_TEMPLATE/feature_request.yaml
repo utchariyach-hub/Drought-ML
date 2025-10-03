@@ -1,0 +1,47 @@
+name: 🌟 Feature Request
+description: เสนอฟีเจอร์ใหม่ หรือปรับปรุงฟีเจอร์ที่มีอยู่
+title: "[Feature]: "
+labels: ["type:feature", "status:backlog"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        โปรดอธิบายฟีเจอร์ที่ต้องการเพิ่มหรือปรับปรุง พร้อมเหตุผลหรือประโยชน์ที่จะได้รับ
+
+  - type: input
+    attributes:
+      label: ชื่อฟีเจอร์ (ถ้ามี)
+      placeholder: เช่น Export Biodiversity Report
+
+  - type: textarea
+    attributes:
+      label: รายละเอียดของฟีเจอร์ที่ต้องการ
+      description: อธิบายพฤติกรรมที่ต้องการให้ระบบทำ
+      placeholder: เช่น ผู้ใช้งานควรสามารถกดปุ่ม Export แล้วดาวน์โหลดข้อมูลในรูปแบบ Excel
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: ปัญหาหรือโอกาสที่ฟีเจอร์นี้จะแก้ไขได้
+      description: ทำไมถึงต้องการฟีเจอร์นี้? แก้ปัญหาอะไร?
+      placeholder: เช่น ปัจจุบันต้อง copy ข้อมูลเอง ซึ่งช้าและเสี่ยงต่อความผิดพลาด
+    validations:
+      required: true
+
+  - type: dropdown
+    attributes:
+      label: ความสำคัญ
+      options:
+        - อยากได้ (Nice to have)
+        - ควรมี (Should have)
+        - จำเป็นต้องมี (Must have)
+        - เร่งด่วน (Urgent)
+      default: 0
+
+  - type: textarea
+    attributes:
+      label: Notes หรือข้อเสนอเพิ่มเติม
+      description: ถ้ามี mockup, ตัวอย่าง UX, หรือ platform อื่นที่ทำไว้ดีแล้ว โปรดแนบด้วย
