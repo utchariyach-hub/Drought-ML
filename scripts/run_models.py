@@ -94,7 +94,8 @@ def run():
 
 def get_date():
 
-    start_date = datetime.date.today() - datetime.timedelta(days=1)
+    # start_date = datetime.date.today() - datetime.timedelta(days=1)
+    start_date = datetime.date.today()
     year = start_date.year
     month = start_date.month
     day = start_date.day
