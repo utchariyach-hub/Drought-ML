@@ -1,0 +1,68 @@
+name: 🐞 Bug Report
+description: แจ้งปัญหาเกี่ยวกับระบบหรือฟีเจอร์ที่ไม่ทำงานตามคาด
+title: "[Bug]: "
+labels: ["type:bug", "status:triage"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ❗ **ก่อนแจ้งปัญหา กรุณาค้นหา Issues ว่ามีการแจ้งปัญหานี้ไว้แล้วหรือไม่**  
+        🔍 [คลิกที่นี่เพื่อค้นหา Issues ก่อน](../../issues)
+
+  - type: checkboxes
+    attributes:
+      label: การตรวจสอบเบื้องต้น
+      options:
+        - label: ✅ ฉันได้ค้นหาใน Issues แล้ว และไม่พบว่ามีการรายงานปัญหานี้มาก่อน
+          required: true
+        - label: ✅ ฉันได้ทดลองรีเฟรช / เคลียร์แคช / ใช้เบราเซอร์อื่นแล้ว และยังพบปัญหาเดิม
+
+  - type: textarea
+    attributes:
+      label: ❓ Describe the bug
+      description: กรุณาอธิบายปัญหาที่พบอย่างชัดเจนและกระชับ
+      placeholder: เช่น เมื่อคลิกปุ่ม Submit แล้วไม่มีการตอบสนอง
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: 🔁 Steps to Reproduce
+      description: ขั้นตอนที่ทำให้เกิดปัญหา
+      placeholder: |
+        1. ไปที่หน้า...
+        2. คลิกที่...
+        3. สังเกตว่า...
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: ✅ Expected behavior
+      description: พฤติกรรมที่คาดว่าจะเกิดขึ้นคืออะไร?
+      placeholder: เช่น ระบบควรแสดงข้อความ "ส่งข้อมูลสำเร็จ"
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: 🖼️ Screenshots (ถ้ามี)
+      description: หากมีภาพหน้าจอประกอบ กรุณาแนบมาด้วย
+
+  - type: input
+    attributes:
+      label: 💻 Desktop (OS/Browser/Version)
+      placeholder: เช่น Windows 11 / Chrome 123.0.1
+
+  - type: input
+    attributes:
+      label: 📱 Smartphone (Device/OS/Browser/Version)
+      placeholder: เช่น iPhone 13 / iOS 17 / Safari
+
+  - type: textarea
+    attributes:
+      label: 🧩 Additional context
+      description: ข้อมูลเพิ่มเติมอื่น ๆ ที่อาจเกี่ยวข้องกับปัญหา
