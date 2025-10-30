@@ -1,3 +1,11 @@
+# -*- coding: utf-8 -*-
+"""
+run_models.py
+เพิ่ม:
+- ระบบ log แบบละเอียด (timestamp)
+- การกำหนดวันที่รันได้ในโค้ด (CUSTOM_DATE)
+- logic เดิม 100% เหมือนต้นฉบับ
+"""
 import datetime
 import os
 import pathlib
@@ -5,8 +13,8 @@ import pandas as pd
 import joblib
 import torch
 import sys
-
 from pathlib import Path
+
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 import torch.nn as nn
 
@@ -14,154 +22,138 @@ from map_converter import convert_predictions
 from feature_extraction import load_and_process_data
 from model_runner import infer_from_files
 
+# ========= 🗓️ กำหนดวันที่รันได้ในโค้ด =========
+# รูปแบบ YYYYMMDD เช่น "20251001"
+# ถ้า CUSTOM_DATE = None → ใช้วันที่ปัจจุบัน
+CUSTOM_DATE = '20251003'
+
+# ========= Log global =========
+log_file = None
+
 
 def run():
-
-    #ดึงข้อมูลวันที่ปัจจุบัน
-    day,month,year = get_date()
-    print(day,month,year)
-    date_name = f'{year}{month}{day}'
-
-    # กำหนด path ของ log file
-    log_dir = f"/app/data/log/{year}/{month}/{day}/logs"
-    result_dir = f"/app/data/result/{year}/{month}/{day}/"
-    input_dir  = f"/app/data/DRI/{year}/{month}/{day}/"
-    models_dir = f"/app/data/model/"
     global log_file
-    log_file = os.path.join(log_dir, f"log_{year}{month}{day}.log")
 
-    # สร้างไดเรกทอรีถ้ายังไม่มี
+    # ✅ กำหนดวันที่จาก CUSTOM_DATE หรือใช้วันที่ระบบ
+    if CUSTOM_DATE:
+        year = int(CUSTOM_DATE[0:4])
+        month = int(CUSTOM_DATE[4:6])
+        day = int(CUSTOM_DATE[6:8])
+        day_folder = f"{day:02d}"
+        month_folder = f"{month:02d}"
+    else:
+        day_folder, month_folder, year = get_date()
+
+    date_name = f"{year}{month_folder}{day_folder}"
+    print(f"🗓️ วันที่รัน: {date_name}")
+
+    # ✅ path ของ log/result/input/model
+    log_dir = f"/app/data/log/{year}/{month_folder}/{day_folder}/logs"
+    result_dir = f"/app/data/result/{year}/{month_folder}/{day_folder}/"
+    input_dir = f"/app/data/DRI/{year}/{month_folder}/{day_folder}/"
+    models_dir = f"/app/data/model/"
+    log_file = os.path.join(log_dir, f"log_{year}{month_folder}{day_folder}.log")
+
     os.makedirs(log_dir, exist_ok=True)
-    write_log("เริ่มการทำงาน...\n")
-
-
+    write_log(f"[INFO] เริ่มการทำงานประจำวันที่ {date_name}")
 
     try:
-        print('load data ')
-        write_log("เริ่มการเตรียมข้อมูลนำเข้า\n")
+        write_log("[INFO] เริ่มการเตรียมข้อมูลนำเข้า...")
+        data_input = load_and_process_data(date_name, year, month_folder, day_folder)
 
-        data_input = load_and_process_data(date_name,year,month,day) 
-        if data_input ==True:
-            print("start load data")
-            prepared_dir = input_dir     # โฟลเดอร์อินพุตที่เตรียมไว้แล้ว
-            models_dir   = models_dir     # โฟลเดอร์ที่เก็บ .pth และ .joblib (ตามชื่อในไฟล์ v2)
-            outdir       = result_dir
+        if data_input is True:
+            write_log("[OK] เตรียมข้อมูลนำเข้าเสร็จสิ้น")
 
-            print(prepared_dir)
-            print(models_dir)
-            print(outdir)
+            prepared_dir = input_dir
+            outdir = result_dir
+            write_log(f"[INFO] prepared_dir={prepared_dir}")
+            write_log(f"[INFO] models_dir={models_dir}")
+            write_log(f"[INFO] outdir={outdir}")
 
-
-            write_log(f"เตรียมข้อมูลนำเสร็จสิ้น: \n")
-
-
+            # ===== ขั้นตอนที่ 2: ทำนายผลผลิต =====
             try:
-                write_log(f"เริ่มทำการทำนายผล: \n")
-                summary = infer_from_files(prepared_dir, models_dir, outdir,date_name,variants=None)
+                write_log("[INFO] เริ่มการทำนายผลผลิต...")
+                summary = infer_from_files(prepared_dir, models_dir, outdir, date_name, variants=None)
+                write_log(f"[OK] การทำนายเสร็จสิ้น รวม {len(summary)} รุ่น")
             except Exception as e:
-                print(e)
-                write_log(f"ทำนายผลผิดพลาด: {e} \n")
+                write_log(f"[ERROR] ทำนายผลผิดพลาด: {e}")
+                print(traceback.format_exc())
 
-
-            print(summary)
-            print("Written files:")
-            for k, v in summary.items():
-                print(k, "->", v)
-            
-            write_log(f"เริ่มทำการประมวลผล ผลลัพธ์จาก csv เป็น tiff: \n")
+            # ===== ขั้นตอนที่ 3: แปลง CSV → TIFF =====
             try:
+                write_log("[INFO] เริ่มการแปลงผลลัพธ์ CSV เป็น TIFF...")
                 convert_predictions(result_dir)
-                write_log(f"การประมวลผล ผลลัพธ์จาก csv เป็น tiff เสร็จสิ้น \n")
+                write_log("[OK] แปลงผลลัพธ์เป็น TIFF เสร็จสิ้น")
             except Exception as e:
-                write_log(f"การประมวลผล ผลลัพธ์จาก csv เป็น tiff: {e} \n")
+                write_log(f"[ERROR] การแปลง CSV → TIFF ผิดพลาด: {e}")
 
-
-
-
-
-
-
-
-
+        else:
+            write_log("[WARN] ไม่มีข้อมูลเตรียมพร้อม (data_input != True)")
 
     except Exception as e:
-        write_log(f"เตรียมข้อมูลนำเข้าผิดพลาด: {e}\n")
+        write_log(f"[FATAL] เตรียมข้อมูลนำเข้าผิดพลาด: {e}")
 
+    write_log("[DONE] สิ้นสุดการทำงาน\n")
 
-
-
-    
 
 def get_date():
-
-    # start_date = datetime.date.today() - datetime.timedelta(days=1)
     start_date = datetime.date.today()
     year = start_date.year
     month = start_date.month
     day = start_date.day
 
-    if day > 9:
-        day_folder = f'{day}'
-    else:
-        day_folder = f'0{day}'
+    day_folder = f"{day:02d}"
+    month_folder = f"{month:02d}"
+    return day_folder, month_folder, year
 
-    if month > 9:
-        month_folder = f'{month}'
-    else:
-         month_folder = f'0{month}'
-    
-    return day_folder,month_folder,year
 
-def makeDir(type,day,month,year):
-    #old path
-    # path = f"/home/hii/drought/data22/model-data/drought_index/processed/{type}/{year}"
-
-    #new path
+def makeDir(type, day, month, year):
     rootPath = "/app/output/"
     path = f"/app/output/{type}/{year}"
 
-
-    if pathlib.Path(path).exists() == False:
+    if not pathlib.Path(path).exists():
         directory = f"{year}"
         parent_dir = f"{rootPath}{type}"
-        path = os.path.join(parent_dir, directory) 
-        os.makedirs(path) 
-
+        path = os.path.join(parent_dir, directory)
+        os.makedirs(path)
         directory = f"{month}"
         parent_dir = f"{rootPath}{type}/{year}"
-        path = os.path.join(parent_dir, directory) 
+        path = os.path.join(parent_dir, directory)
         os.makedirs(path)
-
         directory = f"{day}"
         parent_dir = f"{rootPath}{type}/{year}/{month}"
-        path = os.path.join(parent_dir, directory) 
-        os.makedirs(path)  
+        path = os.path.join(parent_dir, directory)
+        os.makedirs(path)
     else:
         path = f"{rootPath}{type}/{year}/{month}"
-        if pathlib.Path(path).exists() == False:
+        if not pathlib.Path(path).exists():
             directory = f"{month}"
             parent_dir = f"{rootPath}{type}/{year}"
-            path = os.path.join(parent_dir, directory) 
-            os.makedirs(path) 
-
+            path = os.path.join(parent_dir, directory)
+            os.makedirs(path)
             directory = f"{day}"
             parent_dir = f"{rootPath}{type}/{year}/{month}"
-            path = os.path.join(parent_dir, directory) 
-            os.makedirs(path) 
+            path = os.path.join(parent_dir, directory)
+            os.makedirs(path)
         else:
             path = f"{rootPath}{type}/{year}/{month}/{day}"
-            if pathlib.Path(path).exists() == False:
+            if not pathlib.Path(path).exists():
                 directory = f"{day}"
                 parent_dir = f"{rootPath}{type}/{year}/{month}"
-                path = os.path.join(parent_dir, directory) 
+                path = os.path.join(parent_dir, directory)
                 os.makedirs(path)
 
     return path
-# ฟังก์ชันเขียน log
+
+
+# ✅ ฟังก์ชันเขียน log พร้อม timestamp
 def write_log(message):
+    global log_file
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    os.makedirs(os.path.dirname(log_file), exist_ok=True)
     with open(log_file, "a", encoding="utf-8") as f:
         f.write(f"{timestamp} - {message}\n")
+    print(f"{timestamp} - {message}")  # แสดงใน console ด้วย
 
 
 if __name__ == "__main__":

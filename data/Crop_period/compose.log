@@ -1,0 +1,1157 @@
+time="2025-10-03T08:43:24+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+time="2025-10-03T08:52:04+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+Attaching to model-runner-1
+model-runner-1  | 02 10 2025
+model-runner-1  | load data 
+model-runner-1  | /app/data/DRI/2025/10/02/
+model-runner-1  | cassava /app/data/DRI/2025/10/02/cassava_20251002.csv
+model-runner-1  | df_cycles_path /app/data/Crop_period/dummy_planting_dates_cassava.csv
+model-runner-1  | 
+model-runner-1  | 📂 Loading raw crop file: /app/data/DRI/2025/10/02/cassava_20251002.csv
+model-runner-1  | ✅ Raw data loaded: (928, 17)
+model-runner-1  | 
+model-runner-1  | 📂 Loading cycles file: /app/data/Crop_period/dummy_planting_dates_cassava.csv
+model-runner-1  | ✅ Cycles loaded: (5401, 6)
+model-runner-1  | ✅ Merge success: (5401, 22)
+model-runner-1  | ✅ Crop period: rows=491, unique plot_index=491
+model-runner-1  | ✅ Critical period: rows=491, unique plot_index=491
+model-runner-1  | 
+model-runner-1  | 🚀 Preparing tensors...
+model-runner-1  | 
+model-runner-1  | 🔍 DEBUG: Record count check
+model-runner-1  | Total master plot_index: 491
+model-runner-1  | In df_processed: 491
+model-runner-1  | In df_processed_critical: 491
+model-runner-1  | In X_static: 491
+model-runner-1  | In y: 491
+model-runner-1  | In mapping_df: 491
+model-runner-1  | [[[100.           5.          84.59633    ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          82.014595   ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          81.068275   ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  ...
+model-runner-1  | 
+model-runner-1  |  [[ 80.           4.          76.68297    ...   0.17612854   0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          79.67273    ...   0.5448913    0.27111843
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[ 80.           4.          74.19132    ...   0.24402449   0.26699856
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]]
+model-runner-1  | maize /app/data/DRI/2025/10/02/maize_20251002.csv
+model-runner-1  | df_cycles_path /app/data/Crop_period/dummy_planting_dates_cornC1.csv
+model-runner-1  | 
+model-runner-1  | 📂 Loading raw crop file: /app/data/DRI/2025/10/02/maize_20251002.csv
+model-runner-1  | ✅ Raw data loaded: (928, 17)
+model-runner-1  | 
+model-runner-1  | 📂 Loading cycles file: /app/data/Crop_period/dummy_planting_dates_cornC1.csv
+model-runner-1  | ✅ Cycles loaded: (880, 6)
+model-runner-1  | ✅ Merge success: (880, 22)
+model-runner-1  | ✅ Crop period: rows=80, unique plot_index=80
+model-runner-1  | ✅ Critical period: rows=0, unique plot_index=0
+model-runner-1  | 
+model-runner-1  | 🚀 Preparing tensors...
+model-runner-1  | ⚠️ No records found for ['dri_score', 'dri_level', 'dri_mean', 'dri_max', 'dri_min', 'dri_median', 'dri_majority', 'EVI', 'SMAP', 'CHIRPS'] → returning zeros
+model-runner-1  | 
+model-runner-1  | 🔍 DEBUG: Record count check
+model-runner-1  | Total master plot_index: 80
+model-runner-1  | In df_processed: 80
+model-runner-1  | In df_processed_critical: 0
+model-runner-1  | In X_static: 80
+model-runner-1  | In y: 80
+model-runner-1  | In mapping_df: 80
+model-runner-1  | ⚠️ Missing in critical df: 80 records
+model-runner-1  | [[[ 80.           4.          75.90252    ...   0.38941225   0.26594016
+model-runner-1  |      1.9150655 ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[ 80.           4.          75.785515   ...   0.2210157    0.3551159
+model-runner-1  |      3.6018867 ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          76.2188     ...   0.18146737   0.28819504
+model-runner-1  |      3.0933466 ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  ...
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          80.88162    ...   0.30895975   0.2991132
+model-runner-1  |      3.717073  ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[ 80.           4.          76.702576   ...   0.30742118   0.26026943
+model-runner-1  |      6.640265  ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          82.62791    ...   0.25729287   0.3594058
+model-runner-1  |      0.60393184]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]]
+model-runner-1  | rice /app/data/DRI/2025/10/02/rice_20251002.csv
+model-runner-1  | df_cycles_path /app/data/Crop_period/dummy_planting_dates_ricePee.csv
+model-runner-1  | 
+model-runner-1  | 📂 Loading raw crop file: /app/data/DRI/2025/10/02/rice_20251002.csv
+model-runner-1  | ✅ Raw data loaded: (928, 17)
+model-runner-1  | 
+model-runner-1  | 📂 Loading cycles file: /app/data/Crop_period/dummy_planting_dates_ricePee.csv
+model-runner-1  | ✅ Cycles loaded: (8041, 6)
+model-runner-1  | ✅ Merge success: (8041, 22)
+model-runner-1  | ✅ Crop period: rows=716, unique plot_index=716
+model-runner-1  | ✅ Critical period: rows=567, unique plot_index=567
+model-runner-1  | 
+model-runner-1  | 🚀 Preparing tensors...
+model-runner-1  | 
+model-runner-1  | 🔍 DEBUG: Record count check
+model-runner-1  | Total master plot_index: 716
+model-runner-1  | In df_processed: 716
+model-runner-1  | In df_processed_critical: 567
+model-runner-1  | In X_static: 716
+model-runner-1  | In y: 716
+model-runner-1  | In mapping_df: 716
+model-runner-1  | ⚠️ Missing in critical df: 149 records
+model-runner-1  | [[[  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [ 80.           4.          71.5        ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [ 80.           4.          70.818184   ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [ 80.           4.          78.840515   ...   0.11516111   0.46933883
+model-runner-1  |      3.6436377 ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  ...
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          79.095894   ...   0.30144456   0.46948266
+model-runner-1  |     21.41558   ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          82.22202    ...   0.4579907    0.3548434
+model-runner-1  |     21.696945  ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          81.6579     ...   0.365403     0.42416406
+model-runner-1  |     21.976889  ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]]
+model-runner-1  | sugarcane /app/data/DRI/2025/10/02/sugarcane_20251002.csv
+model-runner-1  | df_cycles_path /app/data/Crop_period/dummy_planting_dates_sugarcane.csv
+model-runner-1  | 
+model-runner-1  | 📂 Loading raw crop file: /app/data/DRI/2025/10/02/sugarcane_20251002.csv
+model-runner-1  | ✅ Raw data loaded: (928, 17)
+model-runner-1  | 
+model-runner-1  | 📂 Loading cycles file: /app/data/Crop_period/dummy_planting_dates_sugarcane.csv
+model-runner-1  | ✅ Cycles loaded: (5269, 6)
+model-runner-1  | ✅ Merge success: (5269, 22)
+model-runner-1  | ✅ Crop period: rows=479, unique plot_index=479
+model-runner-1  | ✅ Critical period: rows=0, unique plot_index=0
+model-runner-1  | 
+model-runner-1  | 🚀 Preparing tensors...
+model-runner-1  | ⚠️ No records found for ['dri_score', 'dri_level', 'dri_mean', 'dri_max', 'dri_min', 'dri_median', 'dri_majority', 'EVI', 'SMAP', 'CHIRPS'] → returning zeros
+model-runner-1  | 
+model-runner-1  | 🔍 DEBUG: Record count check
+model-runner-1  | Total master plot_index: 479
+model-runner-1  | In df_processed: 479
+model-runner-1  | In df_processed_critical: 0
+model-runner-1  | In X_static: 479
+model-runner-1  | In y: 479
+model-runner-1  | In mapping_df: 479
+model-runner-1  | ⚠️ Missing in critical df: 479 records
+model-runner-1  | [[[100.           5.          80.589745   ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          84.904106   ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          81.875      ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  ...
+model-runner-1  | 
+model-runner-1  |  [[ 80.           4.          76.68297    ...   0.18572025   0.25205514
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          79.67273    ...   0.5235615    0.2874087
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[ 80.           4.          74.19132    ...   0.22412118   0.2502978
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]]
+model-runner-1  | start load data
+model-runner-1  | /app/data/DRI/2025/10/02/
+model-runner-1  | /app/data/model/
+model-runner-1  | /app/data/result/2025/10/02/
+model-runner-1  | Index(['plot_index', 'amp_code', 'id', 'target', 'variant', 'prediction'], dtype='object')
+model-runner-1  | [OK:cass] /app/data/result/2025/10/02/pred_cassava_cass_20251002.csv
+model-runner-1  | Index(['plot_index', 'amp_code', 'id', 'target', 'variant', 'prediction'], dtype='object')
+model-runner-1  | [OK:sgc] /app/data/result/2025/10/02/pred_sugarcane_sgc_20251002.csv
+model-runner-1  | Index(['plot_index', 'amp_code', 'id', 'target', 'variant', 'prediction'], dtype='object')
+model-runner-1  | [OK:corn1] /app/data/result/2025/10/02/pred_maize_corn1_20251002.csv
+model-runner-1  | Index(['plot_index', 'amp_code', 'id', 'target', 'variant', 'prediction'], dtype='object')
+model-runner-1  | [OK:corn2] /app/data/result/2025/10/02/pred_maize_corn2_20251002.csv
+model-runner-1  | Index(['plot_index', 'amp_code', 'id', 'target', 'variant', 'prediction'], dtype='object')
+model-runner-1  | [OK:rice1] /app/data/result/2025/10/02/pred_rice_rice1_20251002.csv
+model-runner-1  | Index(['plot_index', 'amp_code', 'id', 'target', 'variant', 'prediction'], dtype='object')
+model-runner-1  | [OK:rice2] /app/data/result/2025/10/02/pred_rice_rice2_20251002.csv
+model-runner-1  | {'cass': '/app/data/result/2025/10/02/pred_cassava_cass_20251002.csv', 'sgc': '/app/data/result/2025/10/02/pred_sugarcane_sgc_20251002.csv', 'corn1': '/app/data/result/2025/10/02/pred_maize_corn1_20251002.csv', 'corn2': '/app/data/result/2025/10/02/pred_maize_corn2_20251002.csv', 'rice1': '/app/data/result/2025/10/02/pred_rice_rice1_20251002.csv', 'rice2': '/app/data/result/2025/10/02/pred_rice_rice2_20251002.csv'}
+model-runner-1  | Written files:
+model-runner-1  | cass -> /app/data/result/2025/10/02/pred_cassava_cass_20251002.csv
+model-runner-1  | sgc -> /app/data/result/2025/10/02/pred_sugarcane_sgc_20251002.csv
+model-runner-1  | corn1 -> /app/data/result/2025/10/02/pred_maize_corn1_20251002.csv
+model-runner-1  | corn2 -> /app/data/result/2025/10/02/pred_maize_corn2_20251002.csv
+model-runner-1  | rice1 -> /app/data/result/2025/10/02/pred_rice_rice1_20251002.csv
+model-runner-1  | rice2 -> /app/data/result/2025/10/02/pred_rice_rice2_20251002.csv
+model-runner-1  | 🚀 Converting pred_rice_rice1_20251002.csv -> GeoTIFF
+model-runner-1  | ✅ Raster saved: /app/data/result/2025/10/02/pred_rice_rice1_20251002.tif
+model-runner-1  | 🚀 Converting pred_maize_corn2_20251002.csv -> GeoTIFF
+model-runner-1  | ✅ Raster saved: /app/data/result/2025/10/02/pred_maize_corn2_20251002.tif
+model-runner-1  | 🚀 Converting pred_maize_corn1_20251002.csv -> GeoTIFF
+model-runner-1  | ✅ Raster saved: /app/data/result/2025/10/02/pred_maize_corn1_20251002.tif
+model-runner-1  | 🚀 Converting pred_rice_rice2_20251002.csv -> GeoTIFF
+model-runner-1  | ✅ Raster saved: /app/data/result/2025/10/02/pred_rice_rice2_20251002.tif
+model-runner-1  | 🚀 Converting pred_sugarcane_sgc_20251002.csv -> GeoTIFF
+model-runner-1  | ✅ Raster saved: /app/data/result/2025/10/02/pred_sugarcane_sgc_20251002.tif
+model-runner-1  | 🚀 Converting pred_cassava_cass_20251002.csv -> GeoTIFF
+model-runner-1  | ✅ Raster saved: /app/data/result/2025/10/02/pred_cassava_cass_20251002.tif
+[Kmodel-runner-1 exited with code 0
+time="2025-10-03T08:52:24+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+Attaching to model-runner-1
+model-runner-1  | 02 10 2025
+model-runner-1  | load data 
+model-runner-1  | /app/data/DRI/2025/10/02/
+model-runner-1  | cassava /app/data/DRI/2025/10/02/cassava_20251002.csv
+model-runner-1  | df_cycles_path /app/data/Crop_period/dummy_planting_dates_cassava.csv
+model-runner-1  | 
+model-runner-1  | 📂 Loading raw crop file: /app/data/DRI/2025/10/02/cassava_20251002.csv
+model-runner-1  | ✅ Raw data loaded: (928, 17)
+model-runner-1  | 
+model-runner-1  | 📂 Loading cycles file: /app/data/Crop_period/dummy_planting_dates_cassava.csv
+model-runner-1  | ✅ Cycles loaded: (5401, 6)
+model-runner-1  | ✅ Merge success: (5401, 22)
+model-runner-1  | ✅ Crop period: rows=491, unique plot_index=491
+model-runner-1  | ✅ Critical period: rows=491, unique plot_index=491
+model-runner-1  | 
+model-runner-1  | 🚀 Preparing tensors...
+model-runner-1  | 
+model-runner-1  | 🔍 DEBUG: Record count check
+model-runner-1  | Total master plot_index: 491
+model-runner-1  | In df_processed: 491
+model-runner-1  | In df_processed_critical: 491
+model-runner-1  | In X_static: 491
+model-runner-1  | In y: 491
+model-runner-1  | In mapping_df: 491
+model-runner-1  | [[[100.           5.          84.59633    ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          82.014595   ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          81.068275   ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  ...
+model-runner-1  | 
+model-runner-1  |  [[ 80.           4.          76.68297    ...   0.17612854   0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          79.67273    ...   0.5448913    0.27111843
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[ 80.           4.          74.19132    ...   0.24402449   0.26699856
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]]
+model-runner-1  | maize /app/data/DRI/2025/10/02/maize_20251002.csv
+model-runner-1  | df_cycles_path /app/data/Crop_period/dummy_planting_dates_cornC1.csv
+model-runner-1  | 
+model-runner-1  | 📂 Loading raw crop file: /app/data/DRI/2025/10/02/maize_20251002.csv
+model-runner-1  | ✅ Raw data loaded: (928, 17)
+model-runner-1  | 
+model-runner-1  | 📂 Loading cycles file: /app/data/Crop_period/dummy_planting_dates_cornC1.csv
+model-runner-1  | ✅ Cycles loaded: (880, 6)
+model-runner-1  | ✅ Merge success: (880, 22)
+model-runner-1  | ✅ Crop period: rows=80, unique plot_index=80
+model-runner-1  | ✅ Critical period: rows=0, unique plot_index=0
+model-runner-1  | 
+model-runner-1  | 🚀 Preparing tensors...
+model-runner-1  | ⚠️ No records found for ['dri_score', 'dri_level', 'dri_mean', 'dri_max', 'dri_min', 'dri_median', 'dri_majority', 'EVI', 'SMAP', 'CHIRPS'] → returning zeros
+model-runner-1  | 
+model-runner-1  | 🔍 DEBUG: Record count check
+model-runner-1  | Total master plot_index: 80
+model-runner-1  | In df_processed: 80
+model-runner-1  | In df_processed_critical: 0
+model-runner-1  | In X_static: 80
+model-runner-1  | In y: 80
+model-runner-1  | In mapping_df: 80
+model-runner-1  | ⚠️ Missing in critical df: 80 records
+model-runner-1  | [[[ 80.           4.          75.90252    ...   0.38941225   0.26594016
+model-runner-1  |      1.9150655 ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[ 80.           4.          75.785515   ...   0.2210157    0.3551159
+model-runner-1  |      3.6018867 ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          76.2188     ...   0.18146737   0.28819504
+model-runner-1  |      3.0933466 ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  ...
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          80.88162    ...   0.30895975   0.2991132
+model-runner-1  |      3.717073  ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[ 80.           4.          76.702576   ...   0.30742118   0.26026943
+model-runner-1  |      6.640265  ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          82.62791    ...   0.25729287   0.3594058
+model-runner-1  |      0.60393184]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]]
+model-runner-1  | rice /app/data/DRI/2025/10/02/rice_20251002.csv
+model-runner-1  | df_cycles_path /app/data/Crop_period/dummy_planting_dates_ricePee.csv
+model-runner-1  | 
+model-runner-1  | 📂 Loading raw crop file: /app/data/DRI/2025/10/02/rice_20251002.csv
+model-runner-1  | ✅ Raw data loaded: (928, 17)
+model-runner-1  | 
+model-runner-1  | 📂 Loading cycles file: /app/data/Crop_period/dummy_planting_dates_ricePee.csv
+model-runner-1  | ✅ Cycles loaded: (8041, 6)
+model-runner-1  | ✅ Merge success: (8041, 22)
+model-runner-1  | ✅ Crop period: rows=716, unique plot_index=716
+model-runner-1  | ✅ Critical period: rows=567, unique plot_index=567
+model-runner-1  | 
+model-runner-1  | 🚀 Preparing tensors...
+model-runner-1  | 
+model-runner-1  | 🔍 DEBUG: Record count check
+model-runner-1  | Total master plot_index: 716
+model-runner-1  | In df_processed: 716
+model-runner-1  | In df_processed_critical: 567
+model-runner-1  | In X_static: 716
+model-runner-1  | In y: 716
+model-runner-1  | In mapping_df: 716
+model-runner-1  | ⚠️ Missing in critical df: 149 records
+model-runner-1  | [[[  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [ 80.           4.          71.5        ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [ 80.           4.          70.818184   ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [ 80.           4.          78.840515   ...   0.11516111   0.46933883
+model-runner-1  |      3.6436377 ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  ...
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          79.095894   ...   0.30144456   0.46948266
+model-runner-1  |     21.41558   ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          82.22202    ...   0.4579907    0.3548434
+model-runner-1  |     21.696945  ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          81.6579     ...   0.365403     0.42416406
+model-runner-1  |     21.976889  ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]]
+model-runner-1  | sugarcane /app/data/DRI/2025/10/02/sugarcane_20251002.csv
+model-runner-1  | df_cycles_path /app/data/Crop_period/dummy_planting_dates_sugarcane.csv
+model-runner-1  | 
+model-runner-1  | 📂 Loading raw crop file: /app/data/DRI/2025/10/02/sugarcane_20251002.csv
+model-runner-1  | ✅ Raw data loaded: (928, 17)
+model-runner-1  | 
+model-runner-1  | 📂 Loading cycles file: /app/data/Crop_period/dummy_planting_dates_sugarcane.csv
+model-runner-1  | ✅ Cycles loaded: (5269, 6)
+model-runner-1  | ✅ Merge success: (5269, 22)
+model-runner-1  | ✅ Crop period: rows=479, unique plot_index=479
+model-runner-1  | ✅ Critical period: rows=0, unique plot_index=0
+model-runner-1  | 
+model-runner-1  | 🚀 Preparing tensors...
+model-runner-1  | ⚠️ No records found for ['dri_score', 'dri_level', 'dri_mean', 'dri_max', 'dri_min', 'dri_median', 'dri_majority', 'EVI', 'SMAP', 'CHIRPS'] → returning zeros
+model-runner-1  | 
+model-runner-1  | 🔍 DEBUG: Record count check
+model-runner-1  | Total master plot_index: 479
+model-runner-1  | In df_processed: 479
+model-runner-1  | In df_processed_critical: 0
+model-runner-1  | In X_static: 479
+model-runner-1  | In y: 479
+model-runner-1  | In mapping_df: 479
+model-runner-1  | ⚠️ Missing in critical df: 479 records
+model-runner-1  | [[[100.           5.          80.589745   ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          84.904106   ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          81.875      ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  ...
+model-runner-1  | 
+model-runner-1  |  [[ 80.           4.          76.68297    ...   0.18572025   0.25205514
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[100.           5.          79.67273    ...   0.5235615    0.2874087
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]
+model-runner-1  | 
+model-runner-1  |  [[ 80.           4.          74.19132    ...   0.22412118   0.2502978
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   ...
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]
+model-runner-1  |   [  0.           0.           0.         ...   0.           0.
+model-runner-1  |      0.        ]]]
+model-runner-1  | start load data
+model-runner-1  | /app/data/DRI/2025/10/02/
+model-runner-1  | /app/data/model/
+model-runner-1  | /app/data/result/2025/10/02/
+model-runner-1  | Index(['plot_index', 'amp_code', 'id', 'target', 'variant', 'prediction'], dtype='object')
+model-runner-1  | [OK:cass] /app/data/result/2025/10/02/pred_cassava_cass_20251002.csv
+model-runner-1  | Index(['plot_index', 'amp_code', 'id', 'target', 'variant', 'prediction'], dtype='object')
+model-runner-1  | [OK:sgc] /app/data/result/2025/10/02/pred_sugarcane_sgc_20251002.csv
+model-runner-1  | Index(['plot_index', 'amp_code', 'id', 'target', 'variant', 'prediction'], dtype='object')
+model-runner-1  | [OK:corn1] /app/data/result/2025/10/02/pred_maize_corn1_20251002.csv
+model-runner-1  | Index(['plot_index', 'amp_code', 'id', 'target', 'variant', 'prediction'], dtype='object')
+model-runner-1  | [OK:corn2] /app/data/result/2025/10/02/pred_maize_corn2_20251002.csv
+model-runner-1  | Index(['plot_index', 'amp_code', 'id', 'target', 'variant', 'prediction'], dtype='object')
+model-runner-1  | [OK:rice1] /app/data/result/2025/10/02/pred_rice_rice1_20251002.csv
+model-runner-1  | Index(['plot_index', 'amp_code', 'id', 'target', 'variant', 'prediction'], dtype='object')
+model-runner-1  | [OK:rice2] /app/data/result/2025/10/02/pred_rice_rice2_20251002.csv
+model-runner-1  | {'cass': '/app/data/result/2025/10/02/pred_cassava_cass_20251002.csv', 'sgc': '/app/data/result/2025/10/02/pred_sugarcane_sgc_20251002.csv', 'corn1': '/app/data/result/2025/10/02/pred_maize_corn1_20251002.csv', 'corn2': '/app/data/result/2025/10/02/pred_maize_corn2_20251002.csv', 'rice1': '/app/data/result/2025/10/02/pred_rice_rice1_20251002.csv', 'rice2': '/app/data/result/2025/10/02/pred_rice_rice2_20251002.csv'}
+model-runner-1  | Written files:
+model-runner-1  | cass -> /app/data/result/2025/10/02/pred_cassava_cass_20251002.csv
+model-runner-1  | sgc -> /app/data/result/2025/10/02/pred_sugarcane_sgc_20251002.csv
+model-runner-1  | corn1 -> /app/data/result/2025/10/02/pred_maize_corn1_20251002.csv
+model-runner-1  | corn2 -> /app/data/result/2025/10/02/pred_maize_corn2_20251002.csv
+model-runner-1  | rice1 -> /app/data/result/2025/10/02/pred_rice_rice1_20251002.csv
+model-runner-1  | rice2 -> /app/data/result/2025/10/02/pred_rice_rice2_20251002.csv
+model-runner-1  | 🚀 Converting pred_rice_rice1_20251002.csv -> GeoTIFF
+model-runner-1  | ✅ Raster saved: /app/data/result/2025/10/02/pred_rice_rice1_20251002.tif
+model-runner-1  | 🚀 Converting pred_maize_corn2_20251002.csv -> GeoTIFF
+model-runner-1  | ✅ Raster saved: /app/data/result/2025/10/02/pred_maize_corn2_20251002.tif
+model-runner-1  | 🚀 Converting pred_maize_corn1_20251002.csv -> GeoTIFF
+model-runner-1  | ✅ Raster saved: /app/data/result/2025/10/02/pred_maize_corn1_20251002.tif
+model-runner-1  | 🚀 Converting pred_rice_rice2_20251002.csv -> GeoTIFF
+model-runner-1  | ✅ Raster saved: /app/data/result/2025/10/02/pred_rice_rice2_20251002.tif
+model-runner-1  | 🚀 Converting pred_sugarcane_sgc_20251002.csv -> GeoTIFF
+model-runner-1  | ✅ Raster saved: /app/data/result/2025/10/02/pred_sugarcane_sgc_20251002.tif
+model-runner-1  | 🚀 Converting pred_cassava_cass_20251002.csv -> GeoTIFF
+model-runner-1  | ✅ Raster saved: /app/data/result/2025/10/02/pred_cassava_cass_20251002.tif
+[Kmodel-runner-1 exited with code 0
+=== Fri Oct  3 09:26:01 +07 2025 ===
+time="2025-10-03T09:26:02+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 09:28:01 +07 2025 ===
+time="2025-10-03T09:28:01+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 09:30:01 +07 2025 ===
+time="2025-10-03T09:30:01+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 09:32:01 +07 2025 ===
+time="2025-10-03T09:32:02+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 09:34:01 +07 2025 ===
+time="2025-10-03T09:34:02+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 09:36:01 +07 2025 ===
+time="2025-10-03T09:36:01+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 09:38:01 +07 2025 ===
+time="2025-10-03T09:38:02+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 09:40:01 +07 2025 ===
+time="2025-10-03T09:40:02+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 09:42:01 +07 2025 ===
+time="2025-10-03T09:42:01+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 09:44:01 +07 2025 ===
+time="2025-10-03T09:44:01+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 09:46:01 +07 2025 ===
+time="2025-10-03T09:46:02+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 09:48:01 +07 2025 ===
+time="2025-10-03T09:48:02+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 09:50:01 +07 2025 ===
+time="2025-10-03T09:50:01+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 09:52:01 +07 2025 ===
+time="2025-10-03T09:52:01+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 09:54:01 +07 2025 ===
+time="2025-10-03T09:54:02+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 09:56:01 +07 2025 ===
+time="2025-10-03T09:56:01+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 09:58:01 +07 2025 ===
+time="2025-10-03T09:58:01+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 10:00:01 +07 2025 ===
+time="2025-10-03T10:00:02+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 10:02:01 +07 2025 ===
+time="2025-10-03T10:02:01+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 10:04:01 +07 2025 ===
+time="2025-10-03T10:04:01+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 10:06:01 +07 2025 ===
+time="2025-10-03T10:06:02+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 10:08:01 +07 2025 ===
+time="2025-10-03T10:08:01+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 10:10:01 +07 2025 ===
+time="2025-10-03T10:10:01+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 10:12:01 +07 2025 ===
+time="2025-10-03T10:12:02+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started
+=== Fri Oct  3 10:14:01 +07 2025 ===
+time="2025-10-03T10:14:01+07:00" level=warning msg="/working/Drought-ML/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Network drought-ml_default  Creating
+ Network drought-ml_default  Created
+ Container drought-ml-model-runner-1  Creating
+ Container drought-ml-model-runner-1  Created
+ Container drought-ml-model-runner-1  Starting
+ Container drought-ml-model-runner-1  Started

@@ -1,0 +1,35 @@
+2025-10-30 13:05:28 - [INFO] 🧠 เริ่ม infer_from_files...
+2025-10-30 13:05:28 - [INFO] ▶️ เริ่มทำนาย variant: cass (cassava)
+2025-10-30 13:05:28 - [INFO] 📦 Loading prepared arrays for cassava
+2025-10-30 13:05:29 - [INFO] [OK:cass] Saved result -> /app/data/result/2025/10/02/pred_cassava_cass_20251002.csv
+2025-10-30 13:05:29 - [INFO] ▶️ เริ่มทำนาย variant: sgc (sugarcane)
+2025-10-30 13:05:29 - [INFO] 📦 Loading prepared arrays for sugarcane
+2025-10-30 13:05:30 - [INFO] [OK:sgc] Saved result -> /app/data/result/2025/10/02/pred_sugarcane_sgc_20251002.csv
+2025-10-30 13:05:30 - [INFO] ▶️ เริ่มทำนาย variant: corn1 (maize1)
+2025-10-30 13:05:30 - [INFO] 📦 Loading prepared arrays for maize1
+2025-10-30 13:05:30 - [INFO] [OK:corn1] Saved result -> /app/data/result/2025/10/02/pred_maize1_corn1_20251002.csv
+2025-10-30 13:05:30 - [INFO] ▶️ เริ่มทำนาย variant: corn2 (maize2)
+2025-10-30 13:05:30 - [INFO] 📦 Loading prepared arrays for maize2
+2025-10-30 13:05:30 - [ERROR] [ERR:corn2] no samples after preparation (n=0)
+2025-10-30 13:05:30 - [INFO] ▶️ เริ่มทำนาย variant: rice1 (rice1)
+2025-10-30 13:05:30 - [INFO] 📦 Loading prepared arrays for rice1
+2025-10-30 13:05:31 - [INFO] [OK:rice1] Saved result -> /app/data/result/2025/10/02/pred_rice1_rice1_20251002.csv
+2025-10-30 13:05:31 - [INFO] ▶️ เริ่มทำนาย variant: rice2 (rice2)
+2025-10-30 13:05:31 - [INFO] 📦 Loading prepared arrays for rice2
+2025-10-30 13:05:31 - [INFO] [OK:rice2] Saved result -> /app/data/result/2025/10/02/pred_rice2_rice2_20251002.csv
+2025-10-30 13:05:31 - [INFO] ✅ infer_from_files completed
+2025-10-30 13:07:00 - [INFO] 🧠 เริ่ม infer_from_files...
+2025-10-30 13:07:00 - [WARNING] [INFO] auto-variants: not found complete sets — will try all
+2025-10-30 13:07:00 - [INFO] ▶️ เริ่มทำนาย variant: cass (cassava)
+2025-10-30 13:07:00 - [WARNING] [SKIP:cass] missing prepared arrays for 'cassava'
+2025-10-30 13:07:00 - [INFO] ▶️ เริ่มทำนาย variant: sgc (sugarcane)
+2025-10-30 13:07:00 - [WARNING] [SKIP:sgc] missing prepared arrays for 'sugarcane'
+2025-10-30 13:07:00 - [INFO] ▶️ เริ่มทำนาย variant: corn1 (maize1)
+2025-10-30 13:07:00 - [WARNING] [SKIP:corn1] missing prepared arrays for 'maize1'
+2025-10-30 13:07:00 - [INFO] ▶️ เริ่มทำนาย variant: corn2 (maize2)
+2025-10-30 13:07:00 - [WARNING] [SKIP:corn2] missing prepared arrays for 'maize2'
+2025-10-30 13:07:00 - [INFO] ▶️ เริ่มทำนาย variant: rice1 (rice1)
+2025-10-30 13:07:00 - [WARNING] [SKIP:rice1] missing prepared arrays for 'rice1'
+2025-10-30 13:07:00 - [INFO] ▶️ เริ่มทำนาย variant: rice2 (rice2)
+2025-10-30 13:07:00 - [WARNING] [SKIP:rice2] missing prepared arrays for 'rice2'
+2025-10-30 13:07:00 - [INFO] ✅ infer_from_files completed

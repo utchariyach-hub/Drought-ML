@@ -13,3 +13,11 @@ data/result/2025/.DS_Store
 data/result/2025/10/.DS_Store
 *.xml
 scripts/get_dri.sh
+data/DRI/2025/.DS_Store
+data/DRI/2025/10/.DS_Store
+/data/DRI
+/data/DRI
+.DS_Store
+data/.DS_Store
+.DS_Store
+data/Crop_period/compose.log

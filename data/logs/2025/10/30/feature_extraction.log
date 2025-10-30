@@ -1,0 +1,90 @@
+2025-10-30 13:05:27 - [INFO] 📅 เริ่มโหลดข้อมูลวันที่ 20251002
+2025-10-30 13:05:27 - [INFO] เริ่มเตรียมข้อมูลสำหรับ 6 พืช
+2025-10-30 13:05:27 - [INFO] [LOAD] cassava -> /app/data/DRI/2025/10/02/cassava_20251002.csv
+2025-10-30 13:05:27 - [INFO] 📂 Loading raw crop file: /app/data/DRI/2025/10/02/cassava_20251002.csv
+2025-10-30 13:05:27 - [INFO] ✅ Raw data loaded: (928, 17)
+2025-10-30 13:05:27 - [INFO] 📂 Loading cycles file: /app/data/Crop_period/dummy_planting_dates_cassava.csv
+2025-10-30 13:05:27 - [INFO] ✅ Cycles loaded: (7260, 6)
+2025-10-30 13:05:27 - [INFO] ✅ Merge success: (7260, 22)
+2025-10-30 13:05:27 - [INFO] ✅ Crop period: rows=660, unique=660
+2025-10-30 13:05:27 - [INFO] ✅ Critical period: rows=660, unique=660
+2025-10-30 13:05:27 - [INFO] 🚀 Preparing tensors...
+2025-10-30 13:05:27 - [INFO] ✅ Data prepared successfully
+2025-10-30 13:05:27 - [INFO] ✅ Saved arrays for cassava into /app/data/DRI/2025/10/02
+2025-10-30 13:05:27 - [INFO] [LOAD] maize1 -> /app/data/DRI/2025/10/02/maize_20251002.csv
+2025-10-30 13:05:27 - [INFO] 📂 Loading raw crop file: /app/data/DRI/2025/10/02/maize_20251002.csv
+2025-10-30 13:05:27 - [INFO] ✅ Raw data loaded: (928, 17)
+2025-10-30 13:05:27 - [INFO] 📂 Loading cycles file: /app/data/Crop_period/dummy_planting_dates_cornC1.csv
+2025-10-30 13:05:27 - [INFO] ✅ Cycles loaded: (6776, 6)
+2025-10-30 13:05:27 - [INFO] ✅ Merge success: (6776, 22)
+2025-10-30 13:05:27 - [INFO] ✅ Crop period: rows=80, unique=80
+2025-10-30 13:05:27 - [INFO] ✅ Critical period: rows=0, unique=0
+2025-10-30 13:05:27 - [INFO] 🚀 Preparing tensors...
+2025-10-30 13:05:27 - [WARNING] ⚠️ Empty df → filling zeros (n=80, f=10)
+2025-10-30 13:05:27 - [INFO] ✅ Data prepared successfully
+2025-10-30 13:05:27 - [INFO] ✅ Saved arrays for maize1 into /app/data/DRI/2025/10/02
+2025-10-30 13:05:27 - [INFO] [LOAD] maize2 -> /app/data/DRI/2025/10/02/maize_20251002.csv
+2025-10-30 13:05:27 - [INFO] 📂 Loading raw crop file: /app/data/DRI/2025/10/02/maize_20251002.csv
+2025-10-30 13:05:27 - [INFO] ✅ Raw data loaded: (928, 17)
+2025-10-30 13:05:27 - [INFO] 📂 Loading cycles file: /app/data/Crop_period/dummy_planting_dates_cornC2.csv
+2025-10-30 13:05:27 - [INFO] ✅ Cycles loaded: (8888, 6)
+2025-10-30 13:05:27 - [INFO] ✅ Merge success: (8888, 22)
+2025-10-30 13:05:27 - [INFO] ✅ Crop period: rows=0, unique=0
+2025-10-30 13:05:27 - [INFO] ✅ Critical period: rows=0, unique=0
+2025-10-30 13:05:27 - [INFO] 🚀 Preparing tensors...
+2025-10-30 13:05:27 - [WARNING] ⚠️ Empty df → filling zeros (n=0, f=10)
+2025-10-30 13:05:27 - [WARNING] ⚠️ Empty df → filling zeros (n=0, f=10)
+2025-10-30 13:05:27 - [INFO] ✅ Data prepared successfully
+2025-10-30 13:05:27 - [INFO] ✅ Saved arrays for maize2 into /app/data/DRI/2025/10/02
+2025-10-30 13:05:27 - [INFO] [LOAD] rice1 -> /app/data/DRI/2025/10/02/rice_20251002.csv
+2025-10-30 13:05:27 - [INFO] 📂 Loading raw crop file: /app/data/DRI/2025/10/02/rice_20251002.csv
+2025-10-30 13:05:27 - [INFO] ✅ Raw data loaded: (928, 17)
+2025-10-30 13:05:28 - [INFO] 📂 Loading cycles file: /app/data/Crop_period/dummy_planting_dates_ricePee.csv
+2025-10-30 13:05:28 - [INFO] ✅ Cycles loaded: (10197, 6)
+2025-10-30 13:05:28 - [INFO] ✅ Merge success: (10197, 22)
+2025-10-30 13:05:28 - [INFO] ✅ Crop period: rows=912, unique=912
+2025-10-30 13:05:28 - [INFO] ✅ Critical period: rows=763, unique=763
+2025-10-30 13:05:28 - [INFO] 🚀 Preparing tensors...
+2025-10-30 13:05:28 - [INFO] ✅ Data prepared successfully
+2025-10-30 13:05:28 - [INFO] ✅ Saved arrays for rice1 into /app/data/DRI/2025/10/02
+2025-10-30 13:05:28 - [INFO] [LOAD] rice2 -> /app/data/DRI/2025/10/02/rice_20251002.csv
+2025-10-30 13:05:28 - [INFO] 📂 Loading raw crop file: /app/data/DRI/2025/10/02/rice_20251002.csv
+2025-10-30 13:05:28 - [INFO] ✅ Raw data loaded: (928, 17)
+2025-10-30 13:05:28 - [INFO] 📂 Loading cycles file: /app/data/Crop_period/dummy_planting_dates_ricePrang.csv
+2025-10-30 13:05:28 - [INFO] ✅ Cycles loaded: (9757, 6)
+2025-10-30 13:05:28 - [INFO] ✅ Merge success: (9757, 22)
+2025-10-30 13:05:28 - [INFO] ✅ Crop period: rows=6, unique=6
+2025-10-30 13:05:28 - [INFO] ✅ Critical period: rows=6, unique=6
+2025-10-30 13:05:28 - [INFO] 🚀 Preparing tensors...
+2025-10-30 13:05:28 - [INFO] ✅ Data prepared successfully
+2025-10-30 13:05:28 - [INFO] ✅ Saved arrays for rice2 into /app/data/DRI/2025/10/02
+2025-10-30 13:05:28 - [INFO] [LOAD] sugarcane -> /app/data/DRI/2025/10/02/sugarcane_20251002.csv
+2025-10-30 13:05:28 - [INFO] 📂 Loading raw crop file: /app/data/DRI/2025/10/02/sugarcane_20251002.csv
+2025-10-30 13:05:28 - [INFO] ✅ Raw data loaded: (928, 17)
+2025-10-30 13:05:28 - [INFO] 📂 Loading cycles file: /app/data/Crop_period/dummy_planting_dates_sugarcane.csv
+2025-10-30 13:05:28 - [INFO] ✅ Cycles loaded: (6699, 6)
+2025-10-30 13:05:28 - [INFO] ✅ Merge success: (6699, 22)
+2025-10-30 13:05:28 - [INFO] ✅ Crop period: rows=609, unique=609
+2025-10-30 13:05:28 - [INFO] ✅ Critical period: rows=0, unique=0
+2025-10-30 13:05:28 - [INFO] 🚀 Preparing tensors...
+2025-10-30 13:05:28 - [WARNING] ⚠️ Empty df → filling zeros (n=609, f=10)
+2025-10-30 13:05:28 - [INFO] ✅ Data prepared successfully
+2025-10-30 13:05:28 - [INFO] ✅ Saved arrays for sugarcane into /app/data/DRI/2025/10/02
+2025-10-30 13:05:28 - [INFO] ✅ prepare_inputs completed
+2025-10-30 13:05:28 - [INFO] ✅ Feature extraction completed
+2025-10-30 13:07:00 - [INFO] 📅 เริ่มโหลดข้อมูลวันที่ 20251003
+2025-10-30 13:07:00 - [INFO] เริ่มเตรียมข้อมูลสำหรับ 6 พืช
+2025-10-30 13:07:00 - [INFO] [LOAD] cassava -> /app/data/DRI/2025/10/03/cassava_20251003.csv
+2025-10-30 13:07:00 - [ERROR] [ERR:cassava] ไม่พบไฟล์ /app/data/DRI/2025/10/03/cassava_20251003.csv
+2025-10-30 13:07:00 - [INFO] [LOAD] maize1 -> /app/data/DRI/2025/10/03/maize_20251003.csv
+2025-10-30 13:07:00 - [ERROR] [ERR:maize1] ไม่พบไฟล์ /app/data/DRI/2025/10/03/maize_20251003.csv
+2025-10-30 13:07:00 - [INFO] [LOAD] maize2 -> /app/data/DRI/2025/10/03/maize_20251003.csv
+2025-10-30 13:07:00 - [ERROR] [ERR:maize2] ไม่พบไฟล์ /app/data/DRI/2025/10/03/maize_20251003.csv
+2025-10-30 13:07:00 - [INFO] [LOAD] rice1 -> /app/data/DRI/2025/10/03/rice_20251003.csv
+2025-10-30 13:07:00 - [ERROR] [ERR:rice1] ไม่พบไฟล์ /app/data/DRI/2025/10/03/rice_20251003.csv
+2025-10-30 13:07:00 - [INFO] [LOAD] rice2 -> /app/data/DRI/2025/10/03/rice_20251003.csv
+2025-10-30 13:07:00 - [ERROR] [ERR:rice2] ไม่พบไฟล์ /app/data/DRI/2025/10/03/rice_20251003.csv
+2025-10-30 13:07:00 - [INFO] [LOAD] sugarcane -> /app/data/DRI/2025/10/03/sugarcane_20251003.csv
+2025-10-30 13:07:00 - [ERROR] [ERR:sugarcane] ไม่พบไฟล์ /app/data/DRI/2025/10/03/sugarcane_20251003.csv
+2025-10-30 13:07:00 - [INFO] ✅ prepare_inputs completed
+2025-10-30 13:07:00 - [INFO] ✅ Feature extraction completed

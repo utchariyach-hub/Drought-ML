@@ -1,0 +1,11 @@
+2025-10-30 13:05:31 - [INFO] 🚀 Converting pred_cassava_cass_20251002.csv -> GeoTIFF
+2025-10-30 13:05:31 - [INFO] ✅ Raster saved: /app/data/result/2025/10/02/pred_cassava_cass_20251002.tif
+2025-10-30 13:05:31 - [INFO] 🚀 Converting pred_maize1_corn1_20251002.csv -> GeoTIFF
+2025-10-30 13:05:31 - [INFO] ✅ Raster saved: /app/data/result/2025/10/02/pred_maize1_corn1_20251002.tif
+2025-10-30 13:05:31 - [INFO] 🚀 Converting pred_rice1_rice1_20251002.csv -> GeoTIFF
+2025-10-30 13:05:31 - [INFO] ✅ Raster saved: /app/data/result/2025/10/02/pred_rice1_rice1_20251002.tif
+2025-10-30 13:05:31 - [INFO] 🚀 Converting pred_sugarcane_sgc_20251002.csv -> GeoTIFF
+2025-10-30 13:05:31 - [INFO] ✅ Raster saved: /app/data/result/2025/10/02/pred_sugarcane_sgc_20251002.tif
+2025-10-30 13:05:31 - [INFO] 🚀 Converting pred_rice2_rice2_20251002.csv -> GeoTIFF
+2025-10-30 13:05:32 - [INFO] ✅ Raster saved: /app/data/result/2025/10/02/pred_rice2_rice2_20251002.tif
+2025-10-30 13:07:00 - [WARNING] ⚠️ No CSV files found in /app/data/result/2025/10/03/
